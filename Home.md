@@ -4,5 +4,6 @@ Welcome to the automate wiki!
 
 To install the tool locally:
 
-1. create nuget package: `dotnet pack --configuration Release /p:Version=x.x.x-preview --no-build src/CLI/CLI.csproj`
-1. install local tool: `dotnet tool install --global --add-source src\CLI\nupkg automate --version x.x.x-preview`
+1. Create package (new version): `dotnet pack --configuration Release /p:Version=x.x.x-preview --no-build src/CLI/CLI.csproj`
+1. Uninstall existing tool: `dotnet tool uninstall --global automate`
+1. Install the local tool: `dotnet tool install --global --add-source src\CLI\nupkg automate --version x.x.x-preview`
