@@ -28,9 +28,10 @@ To install the tool locally:
 1. Create a new Draft Release: https://github.com/jezzsantos/automate/releases
 1. Set the release title: `vx.x.x-preview`
 1. Attach the build nupget package from `src/CLI/nupkg`
-1. Build the other platform flavors: ``
+1. Build the other platform flavors:
   * `dotnet publish --configuration Release -p:PublishSingleFile=true --self-contained true --runtime osx-x64 CLI/CLI.csproj`
   * `dotnet publish --configuration Release -p:PublishSingleFile=true --self-contained true --runtime linux-x64 CLI/CLI.csproj`
-1. Attach other binaries from: `CLI/bin/Release/net5.0/osx-x64/publish/` and `CLI/bin/Release/net5.0/linux-x64/publish/`
+1. Zip each `publish` folder from: `CLI/bin/Release/net5.0/osx-x64/publish/` and `CLI/bin/Release/net5.0/linux-x64/publish/`
+1. Attach the zip files to the release
 1. Tick: pre-release
 1. Publish release
