@@ -5,8 +5,8 @@ Welcome to the automate wiki!
 ### Create a new version
 
 1. Update the `<PackageVersion>x.x.x-preview</PackageVersion>` property in `CLI.csproj`.
-1. Commit message `vx.x.x-preview`
-1. Tag the commit `#vx.x.x-preview`
+1. Commit message `#vx.x.x-preview`
+1. Tag the commit `vx.x.x-preview`
 1. Push commit and tags
 
 ### Install and test locally
