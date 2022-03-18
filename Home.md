@@ -29,6 +29,8 @@ To install the tool locally:
 1. Set the release title: `vx.x.x-preview`
 1. Attach the build nupget package from `src/CLI/nupkg`
 1. Build the other platform flavors: ``
-1. Attack other binaries.
+  * `dotnet publish --configuration Release -p:PublishSingleFile=true --self-contained true --runtime osx-x64 src/CLI/CLI.csproj`
+  * `dotnet publish --configuration Release -p:PublishSingleFile=true --self-contained true --runtime linux-x64 src/CLI/CLI.csproj`
+1. Attach other binaries from: `src/CLI/bin/Release/net5.0/osx-x64/publish/` and `src/CLI/bin/Release/net5.0/linux-x64/publish/`
 1. Tick: pre-release
 1. Publish release
