@@ -31,7 +31,8 @@ To install the tool locally:
 1. Build the other platform flavors:
   * `dotnet publish --configuration Release -p:PublishSingleFile=true --self-contained true --runtime osx-x64 CLI/CLI.csproj`
   * `dotnet publish --configuration Release -p:PublishSingleFile=true --self-contained true --runtime linux-x64 CLI/CLI.csproj`
-1. Zip each `publish` folder from: `CLI/bin/Release/net5.0/osx-x64/publish/` and `CLI/bin/Release/net5.0/linux-x64/publish/`
-1. Attach the zip files to the release
+1. Zip folder: `CLI/bin/Release/net5.0/osx-x64/publish/` and rename to: `osx-x64.zip`
+1. Zip folder: `CLI/bin/Release/net5.0/linux-x64/publish/` and rename to: `linux-x64.zip`
+1. Attach the zip files to the draft release
 1. Tick: pre-release
 1. Publish release
