@@ -7,5 +7,5 @@
 
 There are two distinct modes of automate.
 
-* [Authoring](Authoring.md) - capturing patterns and making toolkits
-* [Runtime](Runtime.md) - using toolkits
+* [Authoring](Authoring) - capturing patterns and making toolkits
+* [Runtime](Runtime) - using toolkits
