@@ -113,6 +113,17 @@ To capture a piece of code: `automate edit add-codetemplate "<FILEPATH>" --aschi
 
 ### Update code template command
 
+**Concept**: A "Code Template Command" is simply a type of automation that executes a "Code Template". This automation must be wired up to a "Code Template", and a "Code Template" must have a "Code Template Command" wired to it, to be applied in any use case. This kind of command is responsible for deciding how to render the "Code Template" into the target codebase (where in the codebase, and how its named).
+
+To add a new code template command to any element/collection in the pattern: `automate edit add-codetemplate-command "<CODETEMPLATENAME>" --aschildof "{<ANEXPRESSION>}" --withpath "~/apath/afilename.anextension"` where `<CODETEMPLATENAME>` is the name of a code template already added to the element/collection and where `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+
+> The `--aschildof` is only optional if you are adding the command to the root element. 
+
+> The `<CODETEMPLATENAME>` is the name of an existing code template that must exist on the `--aschildof` referenced element/collection in the pattern.
+
+> The `--withpath` expression describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression can also contain substitutions using the values of elements/collections and attributes rooted at the `--aschildof`. So for example: the path `~/apath/{{an_attribute_name}}.cs` would substitute the current value of the attribute called `AnAttributeName` defined on the element (`--aschildof`).
+
+
 ### Add CLI command
 
 ### Update CLI command (coming later)
