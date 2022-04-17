@@ -144,7 +144,7 @@ It is however possible to "force" the automatic upgrade process (despite the bre
 
 # Solution Expressions
 
-* A solution expression is a reference to a specific item in a solution.
+* A solution expression is a reference to a specific "item" (node) in a configured solution.
 * The expression is always wrapped in curly braces. It starts with a `{` and ends with a `}`
 * It always begins with the name of the root element in the solution. This is the name of the pattern (and the name of the toolkit)
 * Each part of the expression is separated by a period `.`
@@ -164,7 +164,7 @@ Given this pattern (in a toolkit):
 ```
 Given that we have configured all instances of all elements and all attributes, AND we have added 3x instances of the `ACollectionName1` collection item.
 
-If we were to ask for the configuration of this solution (`automate view solution`), we would have a solution configured something like this:
+If we were to ask for the configuration of this solution (`automate view solution`), we would have a solution configured with items looking something like this:
 
 ```
 {
@@ -205,7 +205,7 @@ If we were to ask for the configuration of this solution (`automate view solutio
 
 Examples solution references:
 
-(ignoring the "snake_casing" of names you see in the configuration above right now)
+(ignoring the "snake_casing" of items you see in the configuration above right now, and the nominal values of the "Id" properties)
 
 * the root element (ID: 1): `{APatternName}`
 * the first child element (ID: 2): `{APatternName.AnElementName1}`
