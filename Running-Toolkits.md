@@ -4,9 +4,9 @@ A Toolkit is packaged Pattern, that is portable and sharable, and installable, a
 
 ## Obtaining a toolkit
 
-Toolkits come in files (`*.toolkit`) and are obtained from their creators. For example: from a tech lead.
+Toolkits come in `*.toolkit` files, and are obtained from their creators. For example: from a tech lead, or tech consultant.
 
-They can be emailed, dropped in slack, or downloaded from dropbox, or any other way files can be transferred to you.
+They can be emailed, dropped in slack, or downloaded from dropbox, or any other way files can be transferred to you. It is just a simple text file.
 
 ## Installing a toolkit
 
