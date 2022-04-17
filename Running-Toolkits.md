@@ -1,6 +1,6 @@
 # Toolkits
 
-A Toolkit is packaged Pattern, that is portable and sharable, and installable, and in a form that can be used by contributors on a codebase to get things done quicker.
+**Concept**: A Toolkit is packaged Pattern, that is portable and sharable, and installable, and in a form that can be used by contributors on a codebase to get things done quicker by configuring them and having them execute automation. It can be source controlled, versioned, upgraded.
 
 ## Obtaining a toolkit
 
@@ -19,17 +19,17 @@ Then you need to have downloaded a `*.toolkit` file to your local machine. For e
 
 The toolkit will be installed and it will become the 'active' toolkit in use.
 
-> Once a toolkit has been installed into a codebase by anyone working on that codebase, it will be added to source control, and then be accessible to all contributors on a team. No need for every contributor to install the toolkit at this point.
+> Once a toolkit has been installed into a codebase by anyone working on that codebase, it will be added to source control, and then be accessible to all contributors on a team. No need for every contributor to install the toolkit after this point. But every contributor will still need `automate` installed.
 
 ## Listing installed toolkits
 
-You can view all the installed toolkits: `automate list toolkits` which will list all the installed toolkits and their names
+You can view all the installed toolkits in your codebase: `automate list toolkits` which will list all the installed toolkits and their respective names and versions.
 
 # Solutions
 
 Once a toolkit is installed, it can be used to create a 'Solution'. 
 
-A 'Solution' is simply a instance of the toolkit being used. You can have more than one instance of a solution at any time. A solution notionally represents one use of a toolkit. 
+**Concept**: A 'Solution' is simply a instance of the toolkit being used. You can have more than one instance of a solution at any time. A solution notionally represents one use of a toolkit. 
 
 So for example, if your toolkit created a new concept in your codebase called a "Banana", then each "Banana" would be contained in a solution of its own. If you wanted more Bananas in your codebase, then you create multiple solutions from the "Banana" toolkit.
 
