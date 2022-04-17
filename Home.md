@@ -1,3 +1,3 @@
-Welcome to the automate wiki!
+Want to learn more, see the [Documentation](Documentation)
 
 
