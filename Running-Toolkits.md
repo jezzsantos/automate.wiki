@@ -1,6 +1,6 @@
 # Toolkits
 
-**Concept**: A Toolkit is packaged Pattern, that is portable and sharable, and installable, and in a form that can be used by contributors on a codebase to get things done quicker by configuring them and having them execute automation. It can be source controlled, versioned, upgraded.
+**Concept**: A "Toolkit" is packaged Pattern, that is portable and sharable, and installable, and in a form that can be used by contributors on a codebase to get things done quicker by configuring them and having them execute automation. It can be source controlled, versioned, and upgraded. It is specific to one kind of codebase, or specific to a group of contributors of a specific codebase(s).
 
 ## Obtaining a toolkit
 
@@ -29,7 +29,7 @@ You can view all the installed toolkits in your codebase: `automate list toolkit
 
 Once a toolkit is installed, it can be used to create a 'Solution'. 
 
-**Concept**: A 'Solution' is simply a instance of the toolkit being used. You can have more than one instance of a solution at any time. A solution notionally represents one use of a toolkit. 
+**Concept**: A "Solution" is simply a instance of the toolkit being used. You can have more than one instance of a solution at any time. A solution notionally represents one use of a toolkit. 
 
 So for example, if your toolkit created a new concept in your codebase called a "Banana", then each "Banana" would be contained in a solution of its own. If you wanted more Bananas in your codebase, then you create multiple solutions from the "Banana" toolkit.
 
@@ -53,9 +53,9 @@ You can view the current solution: `automate view solution` which will display t
 
 ## Configuring a solution
 
-The configuration of a specific solution is dependent on the specific pattern that is captured in the toolkit you are using.
+The configuration of a specific solution is dependent on the specific "Pattern" that is captured in the toolkit you are using.
 
-However, all patterns have the same kind of meta-model behind them, that is, that all patterns have these characteristics:
+All patterns have the same kind of meta-model behind them, that is, that all patterns have these characteristics:
 
 1. They all have a single root `Element`, and it has name.
 1. A root element can have one or more child `Element's (a hierarchy of elements)
@@ -78,7 +78,7 @@ You can also ask the solution if it is currently in a "valid" state (i.e. if if 
 
 > You can examine the element/collection and attributes of the pattern to discover what configuration you may not have configured yet.
 
-> The validation rules will tell you what must be configured before the solution is in an "valid" state. Which is required if you want to execute any commands on it.
+> The validation rules will tell you what must be configured before the solution is in an "valid" state. Which is required if you want to execute any launch points on it.
 
 ### Validating a solution
 
@@ -112,7 +112,7 @@ To add a new item of a collection (a collection item) to any collection in the s
 
 ## Executing launch points
 
-Any element or collection item may have defined one or more "Launch Points" on it that can be executed at any time.
+**Concept**: A "Launch Point" is the mechanism that executes some kind of automation (or commands). Any element or collection item may have one or more launch points defined on it that can be executed at any time.
 
 You can view all the launch points on all the elements in the toolkit: `automate view toolkit` or you can see them in the command: `automate view solution --todo`
 
