@@ -1,0 +1,138 @@
+# Obtaining a toolkit
+
+Toolkits come in files (`*.toolkit`) and are obtained from their creators. For example: from a tech lead.
+
+They can be emailed, dropped in slack, or downloaded from dropbox, or any other way files can be transferred to you.
+
+# Installing a toolkit
+
+You always need to have `automate` installed to install or use any toolkit. ([Installing Automate](Documentation))
+
+Then you need to have downloaded a `*.toolkit` file to your local machine. For example: `AToolkit_0.1.0.toolkit` and is located at: `C:\desktop`
+
+1. In a terminal, navigate to the root of your source codebase (where you want to use the toolkit). For Example: `cd C:\projects\myproject\src` 
+2. Install the toolkit: `automate install toolkit C:\desktop\AToolkit_0.1.0.toolkit`
+
+The toolkit will be installed and it will become the 'active' toolkit in use.
+
+> Once a toolkit has been installed into a codebase by anyone working on that codebase, it will be added to source control, and then be accessible to all contributors on a team. No need for every contributor to install the toolkit at this point.
+
+# Creating a solution from a toolkit
+
+Once a toolkit is installed, it can be used to create a 'Solution'. 
+
+A 'Solution' is simply a instance of the toolkit being used. You can have more than one instance of a solution at any time.
+
+To create a solution from an installed toolkit: `automate run toolkit "<TOOLKITNAME>" --name "<SOLUTIONNAME>"` where `TOOLKITNAME` is the name of the toolkit you want to use, and `<SOLUTIONNAME>` is a friendly name for this instance of the solution.
+
+> Solutions are named for easy reference. If you don't define a name (`--name`), one will be fabricated for you. The name is useful for keeping track of which solution you are using right now.
+
+## Switching solutions
+
+Since you can have multiple solutions on the go at the same time (even from different toolkits) you will need a way to track them and which one is in use right now.
+
+To list all the solutions you have right now: `automate list solutions` this will produce a list of solutions, and their names and IDs.
+
+To switch to using a specific solution: `automate run switch "<SOLUTIONID>"` where `<SOLUTIONID>` is the ID of the solution you want to use.
+
+## Viewing the current solution
+
+You can view the current solution: `automate view solution` which will display the name of the solution, and its current configuration.
+
+# Configuring a solution
+
+The configuration of a specific solution is dependent on the specific pattern that is captured in the toolkit you are using.
+
+However, all patterns have the same kind of meta-model behind them, that is, that all patterns have these characteristics:
+
+1. They all have a single root `Element`, and it has name.
+1. A root element can have one or more child `Element's (a hierarchy of elements)
+1. An element (root or child) can either be a single `Element` or a `Collection` of elements
+1. An element (root or child) can have one or more `Attribute`s
+1. An attribute has a name and a value
+1. Any element can have one or more `LaunchPoint`s attached to it.
+
+The specific combinations of these things are dependent on how the pattern was constructed.
+
+However, these are the common things you can do to any specific solution:
+
+### View the current configuration of a solution
+
+`automate view solution` this will show you how the solution is configured right now.
+
+You can also ask the solution if it is currently in a "valid" state (i.e. if if requires further configuration): 
+
+`automate view solution --todo` this will show you the current configuration, AND the meta-model of the pattern, AND it will show you any validation errors with the solution that need fixing right now.
+
+> You can examine the element/collection and attributes of the pattern to discover what configuration you may not have configured yet.
+
+> The validation rules will tell you what must be configured before the solution is in an "valid" state. Which is required if you want to execute any commands on it.
+
+### Validating a solution
+
+At any time, you can validate the solution: `automate validate solution`
+
+> Any violations are reported, and these will need to be fixed before any commands can be executed on it.
+
+You can also validate specific items in the solution: `automate validate solution on "{<ANEXPRESSION>}"` where `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing item in the solution.
+
+
+# Executing commands
+
+
+
+# Solution Expressions
+
+* A solution expression is a reference to a specific item in a solution.
+* The expression is always wrapped in curly braces. It starts with a `{` and ends with a `}`
+* It always begins with the name of the root element in the solution. This is the name of the pattern and the name of the toolkit.
+* Each part of the expression is separated by a period `.`, 
+* Each part references the name of the child element, except where the child element is an instance of a collection, in which case its ID is used as its name.
+
+## Example solution expressions
+
+Given this pattern:
+```
+- APatternName (root element)
+    - AnAttributeName1 (attribute) (string, required)
+    - AnElementName1 (element)
+        - AnElementName2 (element)
+    - ACollectionName1 (collection)
+        - AnElementName3 (element)
+```
+and given that we have configured all instances of all elements and attributes, AND we have added 3x instances of the `ACollectionName1` collection item.
+
+we would have a solution configured something like this:
+```
+{
+    "id": "1",
+    "an_attribute_name1": "avalue1",
+    "an_element_name1": {
+        "id": "2",
+        "an_element_name2": {
+            "id": "3"
+        }
+    },
+    "a_collection_name1": {
+        "id": "4",
+        "items": [{
+                "id": "5",
+                "an_element_name3": {
+                    "id": "6",
+                }
+            }, {
+                "id": "7",
+                "an_element_name3": {
+                    "id": "8",
+                }
+            }, {
+                "id": "9",
+                "an_element_name3": {
+                    "id": "10",
+                }
+            }
+        ]
+    }
+}
+```
+
