@@ -35,7 +35,7 @@ Every pattern already has a single root element, which has no attributes defined
 
 ### Add attributes
 
-To add an attribute to any element in the pattern: `automate edit add-attribute "<NAME>" --aschildof "{<ANEXPRESSION>}"` where `<ANEXPRESSION>` is an [Expression](Pattern-Expressions) to an existing element in the pattern.
+To add an attribute to any element in the pattern: `automate edit add-attribute "<NAME>" --aschildof "{<ANEXPRESSION>}"` where `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element in the pattern.
 
 > The `--aschildof` is only optional if you are adding the attribute to the root element.
 
