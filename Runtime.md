@@ -84,7 +84,7 @@ You can also ask the solution if it is currently in a "valid" state (i.e. if if 
 
 At any time, you can validate the solution: `automate validate solution`
 
-> Any violations are reported, and these will need to be fixed before any commands can be executed on it.
+> Any violations are reported, and these will need to be fixed before any launch points can be executed on it.
 
 You can also validate specific items in the solution: `automate validate solution on "{<ANEXPRESSION>}"` where `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing item in the solution.
 
@@ -110,13 +110,15 @@ To add a new item of a collection (a collection item) to any collection in the s
 
 > When an collection item is added, if it has any child elements/collections, those child elements/collections are not added by default. You need to add them separately.
 
-## Executing commands
+## Executing launch points
 
-Any element or collection item may have defined one or more commands on it that can be executed at any time.
+Any element or collection item may have defined one or more "Launch Points" on it that can be executed at any time.
 
-> All commands, require that the entire solution is "valid" before they are allowed to execute.
+You can view all the launch points on all the elements in the toolkit: `automate view toolkit` or you can see them in the command: `automate view solution --todo`
 
-To execute a command on any element (or any collection item) in the solution: `automate execute "<COMMANDNAME>" --on "{<ANEXPRESSION>}"` where `<COMMANDNAME>` is the name of the command on the respective `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing parent item in the solution.
+> All launch points, require that the entire solution is "valid" before they are allowed to execute, no matter what element the launch point is configured on.
+
+To execute a launch point on any element (or collection) in the solution: `automate execute command "<LAUNCHPOINTNAME>" --on "{<ANEXPRESSION>}"` where `<LAUNCHPOINTNAME>` is the name of the launch point defined on the respective `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing parent element/collection in the solution.
 
 > You can omit the `--on "{<ANEXPRESSION>}"` if the command is defined on the root element.
 
