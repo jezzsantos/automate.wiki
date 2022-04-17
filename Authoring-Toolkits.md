@@ -35,7 +35,9 @@ Every pattern already has a single root element, which has no attributes defined
 
 ### Add attributes
 
-To add a new attribute to any element in the pattern: `automate edit add-attribute "<NAME>" --aschildof "{<ANEXPRESSION>}"` where `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element in the pattern.
+**Concept**: An "Attribute" is a means to represent variability of a pattern (or the variance within a set of use cases). When applied, they are essentially a name-value pair.
+
+To add a new attribute to any element/collection in the pattern: `automate edit add-attribute "<NAME>" --aschildof "{<ANEXPRESSION>}"` where `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
 > The `--aschildof` is only optional if you are adding the attribute to the root element.
 
@@ -57,9 +59,17 @@ To delete an existing attribute: `automate edit delete-attribute "<NAME>" --asch
 
 ### Add elements
 
-An element has a fixed cardinality of `Single` (OneAndOnlyOne). It must exist when the pattern is applied. Add a collection if you want other cardinalities.
+**Concept**: An "Element" is a means to represent some relational hierarchy in a use case, a means to relate one concept to another. Elements can be nested. An element has a fixed cardinality of `Single` (One-And-Only-One instance). Therefore, it must exist when the pattern is applied. 
 
-To add a new element to any element in the pattern: `automate edit add-element "<NAME>" `
+> Add a collection instead of an element, if you want to represent other kinds of relationships.
+
+To add a new element to any element/collection in the pattern: `automate edit add-element "<NAME>" --aschildof "{<ANEXPRESSION>}"` where `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+
+> The `--aschildof` is only optional if you are adding the element to the root element.
+
+> The `--displayedas` is an optional parameter that defines how the element might be displayed in a user interface.
+
+> The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
 
 ### Update elements (coming later)
 
@@ -67,11 +77,31 @@ To add a new element to any element in the pattern: `automate edit add-element "
 
 ### Add collections
 
+**Concept**: A "Collection" is a special case of an "Element" that allows a use case to represent a collection of concepts (i.e. elements). A collection is essentially an element with a choice of cardinality (`ZeroOrOne`, `ZeroOrMany`, `OneOrMany`). When it is applied in a use case, multiple instances of the element (described by the collection) are instantiated as (`Single`) elements.
+
+To add a new collection to any element/collection in the pattern: `automate edit add-collection "<NAME>" --aschildof "{<ANEXPRESSION>}" --ality ZeroOrMany` where `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+
+> The `--aschildof` is only optional if you are adding the element to the root element.
+
+> The `--displayedas` is an optional parameter that defines how the element might be displayed in a user interface.
+
+> The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
+
+> The `--ality` is an optional parameter that defines the cardinality of the collection. Valid values are `ZeroOrOne`, `ZeroOrMany`, `OneOrMany`. The default cardinality of a collection is `ZeroOrMany` if none is specified.
+
 ### Update collections (coming later)
 
 ### Delete collections (coming later)
 
 ### Add code templates
+
+**Concept**: A "Code Template" is a way to capture any kind of code (or configuration viz: JSON, XML, etc) of a pattern, so that when the use case is realised, code artifacts can be injected/modified/augmented/inserted/generated into codebases in specific locations of the codebase. Once a piece of code has been captured by the pattern, it can templatized by the author, and marked up so that variance in a specific use case can parameterize the actual code injected into a codebase.
+
+To capture a piece of code: `automate edit add-codetemplate "<FILEPATH>" --aschildof {<ANEXPRESSION>}"` where `<FILEPATH>` is a relative path to an existing code file, and `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+
+> The `--aschildof` is only optional if you are adding the code template to the root element.
+
+> The `--name` is an optional friendly name of the code template, which will be used to reference the code template when it is connected to automation later. If no name is specified, an automatic name is assigned to this code template.
 
 ### Update code templates (coming later)
 
