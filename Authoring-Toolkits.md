@@ -206,4 +206,33 @@ To update an existing launch point on any element/collection in the pattern: `au
 
 # Pattern Expressions
 
+* A pattern expression is a reference to a specific element/collection (node) in a configured pattern.
+* The expression is always wrapped in curly braces. It starts with a `{` and ends with a `}`
+* It can begin with the name of the root element in the pattern, or this name can be omitted.
+* Each part of the expression is separated by a period `.`
+* Each part references the name of the child element
+
+## Example pattern expressions
+
+Given this pattern (in a toolkit):
+```
+- APatternName (root element)
+    - AnAttributeName1 (attribute)
+    - AnElementName1 (element)
+        - AnElementName2 (element)
+    - ACollectionName1 (collection)
+        - AnAttributeName2 (attribute)
+        - AnElementName3 (element)
+```
+
+Examples pattern references:
+
+* the root element: `{APatternName}`
+* the first child element: `{APatternName.AnElementName1}` or `{AnElementName1}`
+* the first grand-child element: `{APatternName.AnElementName1.AnElementName2}` or `{AnElementName1.AnElementName2}`
+* the first child collection: `{APatternName.ACollectionName1}` or `{ACollectionName1}`
+* the first element of the first child collection: `{APatternName.ACollectionName1.AnElementName3}` or `{ACollectionName1.AnElementName3}`
+
 # Attribute Expressions
+
+
