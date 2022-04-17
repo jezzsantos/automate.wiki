@@ -112,11 +112,33 @@ To add a new item of a collection (a collection item) to any collection in the s
 
 ## Executing commands
 
+Any element or collection item may have defined one or more commands on it that can be executed at any time.
+
+> All commands, require that the entire solution is "valid" before they are allowed to execute.
+
+To execute a command on any element (or any collection item) in the solution: `automate execute "<COMMANDNAME>" --on "{<ANEXPRESSION>}"` where `<COMMANDNAME>` is the name of the command on the respective `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing parent item in the solution.
+
+> You can omit the `--on "{<ANEXPRESSION>}"` if the command is defined on the root element.
 
 ## Upgrading a solution
 
+If a toolkit is upgraded by its author, it can be upgraded in your codebase.
 
+You first need to install the upgraded toolkit (overwriting the older version of the toolkit): `automate install toolkit C:\desktop\AToolkit_0.2.0.toolkit`
 
+Then you will need to upgrade any solutions that you may have created from the previous version of the toolkit: `automate upgrade solution`
+
+> This upgrade will only upgrade the current solution, and not others you may have. You will have to switch to the other solutions an re-run this command on them to upgrade them.
+
+> If you do not explicitly upgrade your solution to the latest toolkit version, then you wont be able to configure that solution any further.
+
+### Breaking changes
+
+When you try to upgrade a solution with a toolkit that contains breaking changes in it (from the last version of the toolkit), the upgrade of the solution will fail. (A breaking change is indicated using semantic versioning detection). This is because the toolkit may now have a configuration that is will not be compatible with the configuration of the existing solution. It is impossible to tell automatically what is compatible and what is not. For example, the existing solution may have configuration in it that is no longer used by the new toolkit, or the new toolkit may require new configuration that the solution does not have yet. There are many cases where these incompatibilities can be automatically resolved in the upgrade process, but there are equally some cases that cannot be resolved automatically, and you would need to detect and resolve them yourself.
+
+It is however possible to "force" the automatic upgrade process (despite the breaking changes) using the `--force` option. 
+
+> WARNING: You should consult the author of the toolkit if this is safe before doing this, or take the risk, and mitigate it using source control tools manually.
 
 # Solution Expressions
 
