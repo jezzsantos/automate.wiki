@@ -101,9 +101,10 @@ Given this pattern (in a toolkit):
         - AnAttributeName2 (attribute)
         - AnElementName3 (element)
 ```
-and given that we have configured all instances of all elements and attributes, AND we have added 3x instances of the `ACollectionName1` collection item.
+Given that we have configured all instances of all elements and all attributes, AND we have added 3x instances of the `ACollectionName1` collection item.
 
-we would have a solution configured something like this:
+If we were to ask for the configuration of this solution (`automate view solution`), we would have a solution configured something like this:
+
 ```
 {
     "id": "1",
@@ -141,7 +142,9 @@ we would have a solution configured something like this:
 }
 ```
 
-Examples references (ignoring the snake_casing of names right now):
+Examples solution references:
+
+(ignoring the "snake_casing" of names you see in the configuration above right now)
 
 * the root element (ID: 1): `{APatternName}`
 * the first child element (ID: 2): `{APatternName.AnElementName1}`
