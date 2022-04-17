@@ -135,7 +135,7 @@ To add a new code template command to any element/collection in the pattern: `au
 
 > The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the command to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-> The `--withpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Attribute Expressions](#Attribute-Expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
+> The `--withpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Solution Expressions](Running-Toolkits#solution-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
 
 > The `--astearoff` optionally defines that the rendered code will only be generated, if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code is only rendered the first time the command is executed. 
 
@@ -149,7 +149,7 @@ To update an existing code template command on any element/collection in the pat
 
 > The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are updating a command on the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-> The `--withpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Attribute Expressions](#Attribute-Expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
+> The `--withpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Solution Expressions](Running-Toolkits#solution-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
 
 > The `--astearoff` optionally defines that the rendered code will only be generated, if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code is only rendered the first time the command is executed. 
 
@@ -165,7 +165,7 @@ To add a new CLI command to any element/collection in the pattern: `automate edi
 
 > The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the command to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-> The `--arguments <ARGUMENTS>` describes the arguments to pass to the program. Double-quotes in the arguments must be escaped with double-quotes. The arguments may also contain [Attribute Expressions](#Attribute-Expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
+> The `--arguments <ARGUMENTS>` describes the arguments to pass to the program. Double-quotes in the arguments must be escaped with double-quotes. The arguments may also contain [Solution Expressions](Running-Toolkits#solution-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
 
 > The `--name` optionally defines a name for the command. If none given, a default name will be derived for the command.
 
@@ -206,7 +206,8 @@ To update an existing launch point on any element/collection in the pattern: `au
 
 # Pattern Expressions
 
-* A pattern expression is a reference to a specific element/collection (node) in a configured pattern.
+A pattern expression is a reference to a specific element/collection (node) in a configured pattern.
+
 * The expression is always wrapped in curly braces. It starts with a `{` and ends with a `}`
 * It can begin with the name of the root element in the pattern, or this name can be omitted.
 * Each part of the expression is separated by a period `.`
@@ -232,7 +233,3 @@ Examples pattern references:
 * the first grand-child element: `{APatternName.AnElementName1.AnElementName2}` or `{AnElementName1.AnElementName2}`
 * the first child collection: `{APatternName.ACollectionName1}` or `{ACollectionName1}`
 * the first element of the first child collection: `{APatternName.ACollectionName1.AnElementName3}` or `{ACollectionName1.AnElementName3}`
-
-# Attribute Expressions
-
-
