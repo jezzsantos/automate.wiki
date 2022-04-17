@@ -7,14 +7,14 @@
 
 There are two distinct modes of automate.
 
-## [Authoring](Authoring)
+## [Authoring](Authoring-Toolkits)
 
-A Tech Lead will use automate to capture and configure a coding pattern from an existing codebase.
+A Tech Lead will use `automate` to capture and configure a coding pattern from an existing codebase.
 
-They will name the pattern, configure it attributes and its automation, version it and create toolkit out of it.
+They will name the pattern, configure it structure and its attributes and its automation, version it and create toolkit out of it.
 
 They will then deploy that toolkit to their team to use.
 
-## [Runtime](Runtime)
+## [Runtime](Running-Toolkits)
 
-Contributors on a codebase will install the toolkit locally, and then use it on an existing codebase.
+Contributors on a codebase will install the toolkit locally, and then run it over an existing codebase.
