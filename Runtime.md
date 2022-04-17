@@ -85,19 +85,20 @@ You can also validate specific items in the solution: `automate validate solutio
 
 * A solution expression is a reference to a specific item in a solution.
 * The expression is always wrapped in curly braces. It starts with a `{` and ends with a `}`
-* It always begins with the name of the root element in the solution. This is the name of the pattern and the name of the toolkit.
-* Each part of the expression is separated by a period `.`, 
-* Each part references the name of the child element, except where the child element is an instance of a collection, in which case its ID is used as its name.
+* It always begins with the name of the root element in the solution. This is the name of the pattern (and the name of the toolkit)
+* Each part of the expression is separated by a period `.`
+* Each part references the name of the child element, except where the child element is an instance of a collection, in which case its ID is used as its name
 
 ## Example solution expressions
 
-Given this pattern:
+Given this pattern (in a toolkit):
 ```
 - APatternName (root element)
-    - AnAttributeName1 (attribute) (string, required)
+    - AnAttributeName1 (attribute)
     - AnElementName1 (element)
         - AnElementName2 (element)
     - ACollectionName1 (collection)
+        - AnAttributeName2 (attribute)
         - AnElementName3 (element)
 ```
 and given that we have configured all instances of all elements and attributes, AND we have added 3x instances of the `ACollectionName1` collection item.
@@ -115,18 +116,22 @@ we would have a solution configured something like this:
     },
     "a_collection_name1": {
         "id": "4",
+        "an_attribute_name2": null,
         "items": [{
                 "id": "5",
+                "an_attribute_name2": "avalue2",
                 "an_element_name3": {
                     "id": "6",
                 }
             }, {
                 "id": "7",
+                "an_attribute_name2": "avalue2",
                 "an_element_name3": {
                     "id": "8",
                 }
             }, {
                 "id": "9",
+                "an_attribute_name2": "avalue2",
                 "an_element_name3": {
                     "id": "10",
                 }
@@ -136,3 +141,12 @@ we would have a solution configured something like this:
 }
 ```
 
+Examples references (ignoring the snake_casing of names right now):
+
+* the root element (ID: 1): `{APatternName}`
+* the first child element (ID: 2): `{APatternName.AnElementName1}`
+* the first grand-child element (ID: 3): `{APatternName.AnElementName1.AnElementName2}`
+* the first child collection (ID: 4): `{APatternName.ACollectionName1}`
+* the first collection item (ID: 5): `{APatternName.ACollectionName1.5}`
+* the element of the first collection item (ID: 6): `{APatternName.ACollectionName1.5.AnElementName3}`
+* the element of the last collection item (ID: 10): `{APatternName.ACollectionName1.9.AnElementName3}`
