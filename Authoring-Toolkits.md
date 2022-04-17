@@ -11,15 +11,17 @@
 
 In a terminal, navigate to the root of your source codebase.
 
-Create your pattern: `automate create pattern "MyPattern1"` 
+Create your pattern: `automate create pattern "<PATTERNNAME>"`
 
-> This will create a new pattern, with a root element of the same name, and will set it as the "active" pattern to edit.
+> The `<PATTERNNAME>` is a name of the new pattern. The name can only contain alpha-numerical characters, and the `.` character.
+
+This will create a new pattern, with a root element of the same name, and will set it as the "current" pattern for subsequent editing.
 
 ## Switching patterns
 
-If you have multiple patterns going, you can switch between them using their name: `automate edit switch pattern "MyPattern2"`
+If you have multiple patterns going, you can switch between them using their name: `automate edit switch pattern "<PATTERNNAME>"`
 
-You can also view all the patterns in your codebase: `automate list patterns` 
+You can view all the patterns in your codebase: `automate list patterns` 
 
 > Which will list all the patterns and their respective names and versions.
 
@@ -29,6 +31,10 @@ You can view the current pattern: `automate view pattern`
 
 > Which will display the summarized configuration of the current pattern.
 
+You can view the detailed configuration of the pattern: `automate view pattern --all`
+
+> Which will display detailed information about the pattern structure, configuration and its automation.
+
 ## Configuring a pattern
 
 The configuration of a pattern describes a conceptual model of your coding pattern.
@@ -37,7 +43,7 @@ The simplest coding pattern, used for a single use case, probably does not need 
 
 Try to define the high level concepts about your coding pattern (in a hierarchy), not necessarily representing detailed coding concepts like functions and variables, but more like at the component/module level. Then decorate your hierarchy with attributes to describe what varies and on which concepts that variance would naturally be attributed to. Construct elements (OneOnlyOne) and collections (ZeroToOne, OneToMany, ManyToMany, etc) to help model your pattern.
 
-Every pattern already has a single root element, which has no attributes defined for it.
+Every pattern already has a single versioned root element, which initially has no attributes defined for it, except a `DisplayName` and an empty `Description`.
 
 ### Add attributes
 
