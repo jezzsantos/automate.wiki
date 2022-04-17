@@ -111,9 +111,9 @@ To capture a piece of code: `automate edit add-codetemplate "<FILEPATH>" --aschi
 
 ### Add code template command
 
-### Update code template command
-
 **Concept**: A "Code Template Command" is simply a type of automation that executes a "Code Template". This automation must be wired up to a "Code Template", and a "Code Template" must have a "Code Template Command" wired to it, to be applied in any use case. This kind of command is responsible for deciding how to render the "Code Template" into the target codebase (where in the codebase, and how its named).
+
+**Concept**: After a code template is rendered into a codebase, an "Artifact Link" is defined for the location of the rendered code. This link is then tracked and maintained on subsequent executions of this command. This is useful if rendered files are later renamed, or the `--withpath` property of this command changes.
 
 To add a new code template command to any element/collection in the pattern: `automate edit add-codetemplate-command "<CODETEMPLATENAME>" --aschildof "{<ANEXPRESSION>}" --withpath "~/apath/afilename.anextension"` where `<CODETEMPLATENAME>` is the name of a code template already added to the element/collection and where `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
@@ -121,10 +121,39 @@ To add a new code template command to any element/collection in the pattern: `au
 
 > The `<CODETEMPLATENAME>` is the name of an existing code template that must exist on the `--aschildof` referenced element/collection in the pattern.
 
-> The `--withpath` expression describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression can also contain substitutions using the values of elements/collections and attributes rooted at the `--aschildof`. So for example: the path `~/apath/{{an_attribute_name}}.cs` would substitute the current value of the attribute called `AnAttributeName` defined on the element (`--aschildof`).
+> The `--withpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Attribute Expressions](#Attribute-Expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
 
+> The `--astearoff` optionally defines that the rendered code will only be generated, if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code is only rendered the first time the command is executed. 
+
+> The `--name` optionally defines a name for the command. If none given, a default name will be derived for the command.
+
+### Update code template command
+
+To update an existing code template command on any element/collection in the pattern: `automate edit update-codetemplate-command "<COMMANDNAME>" --aschildof "{<ANEXPRESSION>}"` where `<COMMANDNAME>` is the name of a command and where `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+
+> The `--aschildof` is only optional if you are updating a command on the root element. 
+
+> The `<COMMANDNAME>` is the name of an existing command on the `--aschildof` element/collection.
+
+> The `--withpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Attribute Expressions](#Attribute-Expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
+
+> The `--astearoff` optionally defines that the rendered code will only be generated, if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code is only rendered the first time the command is executed. 
+
+> The `--name` optionally defines a new name for the command.
 
 ### Add CLI command
+
+**Concept**: A "CLI Command" is simply a type of automation that executes another command line program (with arguments).
+
+To add a new CLI command to any element/collection in the pattern: `automate edit add-cli-command "<APPLICATIONNAME>" --aschildof "{<ANEXPRESSION>}"` where `<APPLICATIONNAME>` is the name of a program and where `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+
+> The `--aschildof` is only optional if you are adding the command to the root element. 
+
+> The `<APPLICATIONNAME>` can be a name of the program already in the PATH of the machine, or a fully qualified path to the program on the machine.
+
+> The `--arguments <ARGUMENTS>` describes the arguments to pass to the program. Double-quotes in the arguments must be escaped with double-quotes. The arguments may also contain [Attribute Expressions](#Attribute-Expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
+
+> The `--name` optionally defines a name for the command. If none given, a default name will be derived for the command.
 
 ### Update CLI command (coming later)
 
@@ -132,8 +161,35 @@ To add a new code template command to any element/collection in the pattern: `au
 
 ### Add launch points
 
+**Concept**: A "Launch Point" is the mechanism by which one or more command(s) are executed, and the pattern is applied to a codebase. Every command is contextualized to the element/collection upon which they are defined, but launch points can execute multiple commands from anywhere in the pattern (in an order). 
+
+> Launch points are triggered manually by the user of the toolkit, but in future, launch points can be triggered by user-based events and other environmental triggers.
+
+To add a new launch point to any element/collection in the pattern: `automate edit add-command-launchpoint "<COMMANDIDENTIFIERS>" --aschildof "{<ANEXPRESSION>}"` where `<COMMANDIDENTIFIERS>` is a delimited list of IDs of the commands to execute and where `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+
+> The `--aschildof` is only optional if you are adding the launch point to the root element. 
+
+> The `<COMMANDIDENTIFIERS>` is a `;` delimited list of the identifiers of each of the commands to execute (in order).
+
+> The `--name` optionally defines a friendly name for the launch point. If none given, a default name will be derived for the launch point.
+
+### Update launch points
+
+To update an existing launch point on any element/collection in the pattern: `automate edit update-command-launchpoint "<LAUNCHPOINTNAME>" --aschildof "{<ANEXPRESSION>}" --add "<COMMANDIDENTIFIERS>"` where `<LAUNCHPOINTNAME>` is the name of the launch point and where `<COMMANDIDENTIFIERS>` is a delimited list of IDs of the commands to execute and where  `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+
+> The `--aschildof` is only optional if you are updating a launch point on the root element. 
+
+> The `<LAUNCHPOINTNAME>` is the name of an existing launch point on the `--aschildof` element/collection.
+
+> The `--from` optionally points to another element/collection in the pattern where the commands are located. If this is omitted, then it is assumed that the commands exist on the `--aschildof` element/collection.
+
+> The `--add <COMMANDIDENTIFIERS>` is either a `;` delimited list of command identifiers (on the target element/collection) or it can be `*` to indicate that you want to add all the commands (on the target element/collection). By using `*` you can update the list to add or remove any commands that have changed.
+
+> The `--name` optionally defines a new name for the launch point.
+
 ### Delete launch points (coming later)
+
 
 # Pattern Expressions
 
-
+# Attribute Expressions
