@@ -1,6 +1,6 @@
 # Toolkits
 
-A Toolkit is packaged Pattern, that is portable and sharable, and installable.
+A Toolkit is packaged Pattern, that is portable and sharable, and installable, and in a form that can be used by contributors on a codebase to get things done quicker.
 
 ## Obtaining a toolkit
 
