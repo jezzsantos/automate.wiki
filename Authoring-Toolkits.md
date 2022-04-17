@@ -35,11 +35,11 @@ Every pattern already has a single root element, which has no attributes defined
 
 ### Add attributes
 
-To add an attribute to any element in the pattern: `automate edit add-attribute "<NAME>" --aschildof "{<ANEXPRESSION>}"` where `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element in the pattern.
+To add a new attribute to any element in the pattern: `automate edit add-attribute "<NAME>" --aschildof "{<ANEXPRESSION>}"` where `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element in the pattern.
 
 > The `--aschildof` is only optional if you are adding the attribute to the root element.
 
-> The `--isrequired` is an optional parameter that defines that the attribute must have a value, and cannot be left undefined, when the pattern is applied.
+> The `--isrequired` is an optional parameter that defines that the attribute must have a value, and cannot be left undefined, when applied.
 
 > The `--isoftype "string"` optional parameter defines the data type of the attribute. Valid values are: `string`, `bool`, `int`, `decimal`, `DateTime`. The default is `string` when `--isoftype` is not defined.
 
@@ -47,16 +47,51 @@ To add an attribute to any element in the pattern: `automate edit add-attribute 
 
 > The `--isoneof "<VALUE1>;<VALUE2>;<VALUE3>"` is optional, and is a `;` delimited list of specific values that represent the only values for this attribute, when applied.
 
+### Update attributes (coming later)
+
+### Delete attributes
+
+To delete an existing attribute: `automate edit delete-attribute "<NAME>" --aschildof "{<ANEXPRESSION>}"` where `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element in the pattern.
+
+> The `--aschildof` is only optional if you are deleting an attribute from the root element.
+
 ### Add elements
+
+An element has a fixed cardinality of `Single` (OneAndOnlyOne). It must exist when the pattern is applied. Add a collection if you want other cardinalities.
+
+To add a new element to any element in the pattern: `automate edit add-element "<NAME>" `
+
+### Update elements (coming later)
+
+### Delete elements (coming later)
 
 ### Add collections
 
+### Update collections (coming later)
+
+### Delete collections (coming later)
+
 ### Add code templates
 
-### Add commands
+### Update code templates (coming later)
+
+### Edit code templates (coming later)
+
+### Delete code templates (coming later)
+
+### Add code template command
+
+### Update code template command
+
+### Add CLI command
+
+### Update CLI command (coming later)
+
+### Delete any commands (coming later)
 
 ### Add launch points
 
+### Delete launch points (coming later)
 
 # Pattern Expressions
 
