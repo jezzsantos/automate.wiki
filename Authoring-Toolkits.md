@@ -35,7 +35,7 @@ You can view the detailed configuration of the pattern: `automate view pattern -
 
 > Which will display detailed information about the pattern structure, configuration and its automation.
 
-## Configuring a pattern
+## Configuring pattern structure
 
 The configuration of a pattern describes a conceptual model of your coding pattern.
 
@@ -104,6 +104,14 @@ To add a new collection to any element/collection in the pattern: `automate edit
 ### Update collections (coming later)
 
 ### Delete collections (coming later)
+
+## Configuring pattern automation
+
+The structure of a pattern provides a convenient context for applying automation to it.
+
+Each element/collection can be configured with one or more automation features, that can be used to realise or manifest the pattern when applied. 
+
+There are several concepts here. The first is "Commands" which can enact things on the pattern, make calculations, manipulations, etc. Then there are "Launch Points" which execute the commands in response to some trigger or stimulus. These launch points can be manually triggered by a human user, or can be triggered in response to some event on the pattern, or some environmental event.
 
 ### Add code templates
 
