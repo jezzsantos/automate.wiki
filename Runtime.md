@@ -1,10 +1,14 @@
-# Obtaining a toolkit
+# Toolkits
+
+A Toolkit is packaged Pattern, that is portable and sharable, and installable.
+
+## Obtaining a toolkit
 
 Toolkits come in files (`*.toolkit`) and are obtained from their creators. For example: from a tech lead.
 
 They can be emailed, dropped in slack, or downloaded from dropbox, or any other way files can be transferred to you.
 
-# Installing a toolkit
+## Installing a toolkit
 
 You always need to have `automate` installed to install or use any toolkit. ([Installing Automate](Documentation))
 
@@ -17,11 +21,19 @@ The toolkit will be installed and it will become the 'active' toolkit in use.
 
 > Once a toolkit has been installed into a codebase by anyone working on that codebase, it will be added to source control, and then be accessible to all contributors on a team. No need for every contributor to install the toolkit at this point.
 
-# Creating a solution from a toolkit
+## Listing installed toolkits
+
+You can view all the installed toolkits: `automate list toolkits` which will list all the installed toolkits and their names
+
+# Solutions
 
 Once a toolkit is installed, it can be used to create a 'Solution'. 
 
-A 'Solution' is simply a instance of the toolkit being used. You can have more than one instance of a solution at any time.
+A 'Solution' is simply a instance of the toolkit being used. You can have more than one instance of a solution at any time. A solution notionally represents one use of a toolkit. 
+
+So for example, if your toolkit created a new concept in your codebase called a "Banana", then each "Banana" would be contained in a solution of its own. If you wanted more Bananas in your codebase, then you create multiple solutions from the "Banana" toolkit.
+
+## Creating a solution from a toolkit
 
 To create a solution from an installed toolkit: `automate run toolkit "<TOOLKITNAME>" --name "<SOLUTIONNAME>"` where `TOOLKITNAME` is the name of the toolkit you want to use, and `<SOLUTIONNAME>` is a friendly name for this instance of the solution.
 
@@ -39,7 +51,7 @@ To switch to using a specific solution: `automate run switch "<SOLUTIONID>"` whe
 
 You can view the current solution: `automate view solution` which will display the name of the solution, and its current configuration.
 
-# Configuring a solution
+## Configuring a solution
 
 The configuration of a specific solution is dependent on the specific pattern that is captured in the toolkit you are using.
 
@@ -52,7 +64,7 @@ However, all patterns have the same kind of meta-model behind them, that is, tha
 1. An attribute has a name and a value
 1. Any element can have one or more `LaunchPoint`s attached to it.
 
-The specific combinations of these things are dependent on how the pattern was constructed.
+The specific combinations of these things are dependent on how the pattern was constructed by its author.
 
 However, these are the common things you can do to any specific solution:
 
@@ -76,8 +88,33 @@ At any time, you can validate the solution: `automate validate solution`
 
 You can also validate specific items in the solution: `automate validate solution on "{<ANEXPRESSION>}"` where `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing item in the solution.
 
+### Setting an attribute
 
-# Executing commands
+To set an attribute on any element (or any collection item) in the solution: `automate configure on "{<ANEXPRESSION>}" --and-set "<ANATTRIBUTENAME>=<VALUE>"` where `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing item in the solution, `<ANATTRIBUTENAME>` is the name of the attribute, and `<VALUE>` is the value you want to set.
+
+> You can have many `--and-set "NAME=VALUE"` expressions as you like on the same element or collection item
+
+### Configuring an element
+
+To add an element to any element (or any collection item) in the solution: `automate configure add "{<ANEXPRESSION>}"' where `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing parent item in the solution
+
+> You can also add as many `--and-set "NAME=VALUE"` expressions as you like on the same element or collection item to make configuring its attributes easier
+
+> When an element of a solution is added, if it has any child elements/collections, those child elements/collections are not added by default. You need to add them separately.
+
+### Adding collection items
+
+To add a new item of a collection (a collection item) to any collection in the solution: `automate configure add-one-to "{<ANEXPRESSION>}"' where `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing parent collection in the solution
+
+> You can also add as many `--and-set "NAME=VALUE"` expressions as you like to the collection item to make configuring its attributes easier
+
+> When an collection item is added, if it has any child elements/collections, those child elements/collections are not added by default. You need to add them separately.
+
+## Executing commands
+
+
+## Upgrading a solution
+
 
 
 
