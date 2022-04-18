@@ -246,10 +246,11 @@ Examples pattern references:
 # Templating Expressions
 
 * A templating expression is a reference to a specific "item" (node) in a configured solution.
-* The expression always references the value of an attribute in the solution. References to elements don't have values.
+* The expression always references the value of an attribute in the solution. References to elements/collections don't have values.
 * The expression is always wrapped in double-curly braces. It starts with a `{{` and ends with a `}}`
-* The expression can begin with the anchor `model.` and it is always relative to the current element/collection on the pattern. 
-* The expression can include the reference `.parent` to access its ancestry, depending on its relative location in the pattern.
+* The expression can begin with the anchor `model.` 
+* The expression is always relative to the current "item" (node) on the configured solution. 
+* The expression can include the reference `.parent` to access its' ancestry, starting from its' self.
 * Each part of the expression is separated by a period `.`
 
 ## Example templating expressions
@@ -315,7 +316,7 @@ If we were to ask for the configuration of this solution (`automate view solutio
 
 Examples templating references:
 
-(notice the "snake_casing" of items you see in the configuration above right now, and just ignoring the nominal values of the "Id" properties)
+(notice the "snake_casing" of items you see in the configuration above right now, and just ignoring the fabricated values of the "Id" properties)
 
 Starting from the root element (`APatternName`):
 
