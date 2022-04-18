@@ -144,7 +144,7 @@ To add a new code template command to any element/collection in the pattern: `au
 
 > The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the command to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-> The `--withpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Solution Expressions](Running-Toolkits#solution-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
+> The `--withpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
 
 > The `--astearoff` optionally defines that the rendered code will only be generated, if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code is only rendered the first time the command is executed. 
 
@@ -158,7 +158,7 @@ To update an existing code template command on any element/collection in the pat
 
 > The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are updating a command on the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-> The `--withpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Solution Expressions](Running-Toolkits#solution-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
+> The `--withpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
 
 > The `--astearoff` optionally defines that the rendered code will only be generated, if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code is only rendered the first time the command is executed. 
 
@@ -174,7 +174,7 @@ To add a new CLI command to any element/collection in the pattern: `automate edi
 
 > The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the command to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-> The `--arguments <ARGUMENTS>` describes the arguments to pass to the program. Double-quotes in the arguments must be escaped with double-quotes. The arguments may also contain [Solution Expressions](Running-Toolkits#solution-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
+> The `--arguments <ARGUMENTS>` describes the arguments to pass to the program. Double-quotes in the arguments must be escaped with double-quotes. The arguments may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
 
 > The `--name` optionally defines a name for the command. If none given, a default name will be derived for the command.
 
@@ -242,3 +242,106 @@ Examples pattern references:
 * the first grand-child element: `{APatternName.AnElementName1.AnElementName2}` or `{AnElementName1.AnElementName2}`
 * the first child collection: `{APatternName.ACollectionName1}` or `{ACollectionName1}`
 * the first element of the first child collection: `{APatternName.ACollectionName1.AnElementName3}` or `{ACollectionName1.AnElementName3}`
+
+# Templating Expressions
+
+* A templating expression is a reference to a specific "item" (node) in a configured solution.
+* The expression always references the value of an attribute in the solution. References to elements don't have values.
+* The expression is always wrapped in double-curly braces. It starts with a `{{` and ends with a `}}`
+* The expression can begin with the anchor `model.` and it is always relative to the current element/collection on the pattern. 
+* The expression can include the reference `.parent` to access its ancestry, depending on its relative location in the pattern.
+* Each part of the expression is separated by a period `.`
+
+## Example templating expressions
+
+Given this pattern (in a toolkit):
+```
+- APatternName (root element)
+    - AnAttributeName1 (attribute)
+    - AnElementName1 (element)
+        - AnAttributeName2 (attribute)
+        - AnElementName2 (element)
+            - AnAttributeName3 (attribute)
+    - ACollectionName1 (collection)
+        - AnAttributeName4 (attribute)
+        - AnElementName3 (element)
+            - AnAttributeName5 (attribute)
+```
+Given that we have configured all instances of all elements and all attributes, AND we have added 3x instances of the `ACollectionName1` collection item.
+
+If we were to ask for the configuration of this solution (`automate view solution`), we would have a solution configured with items looking something like this:
+
+```
+{
+    "id": "1",
+    "an_attribute_name1": "avalue1",
+    "an_element_name1": {
+        "id": "2",
+        "an_attribute_name2": "avalue2",
+        "an_element_name2": {
+            "id": "3"
+            "an_attribute_name3": "avalue3",
+        }
+    },
+    "a_collection_name1": {
+        "id": "4",
+        "an_attribute_name4": null,
+        "items": [{
+                "id": "5",
+                "an_attribute_name4": "avalue4",
+                "an_element_name3": {
+                    "id": "6",
+                    "an_attribute_name5": "avalue5",
+                }
+            }, {
+                "id": "7",
+                "an_attribute_name4": "avalue4",
+                "an_element_name3": {
+                    "id": "8",
+                    "an_attribute_name5": "avalue5",
+                }
+            }, {
+                "id": "9",
+                "an_attribute_name4": "avalue4",
+                "an_element_name3": {
+                    "id": "10",
+                    "an_attribute_name5": "avalue5",
+                }
+            }
+        ]
+    }
+}
+```
+
+Examples templating references:
+
+(notice the "snake_casing" of items you see in the configuration above right now, and just ignoring the nominal values of the "Id" properties)
+
+Starting from the root element (`APatternName`):
+
+* an attribute (on self): `{{an_attribute_name1}}` (equals `avalue1`)
+* an attribute of the first child element (ID: 2): `{{an_element_name1.an_attribute_name2}}` (equals `avalue2`)
+* an attribute of the first grand-child element (ID: 3): `{{an_element_name1.an_element_name2.an_attribute_name3}}` (equals `avalue3`)
+* an attribute of the first child collection (ID: 4): `{{a_collection_name1.an_attribute_name4}}` (will always equal null, since this collection is ephemeral)
+* an attribute of the first child collection item (ID: 5): `{{a_collection_name1.5.an_attribute_name4}}` (equals `avalue4`)
+* an attribute of the first element of the first child collection item (ID: 6): `{{a_collection_name1.5.an_element_name3.an_attribute_name5}}` (equals `avalue5`)
+* an attribute of the first element of the last child collection item (ID: 9): `{{a_collection_name1.9.an_element_name3.an_attribute_name5}}` (equals `avalue5`)
+
+Starting from the element `AnElementName2`:
+
+* an attribute (on self): `{{an_attribute_name3}}` (equals `avalue3`)
+* an attribute of the first child element (ID: 2): `{{parent.an_attribute_name2}}` (equals `avalue2`)
+* an attribute of the root element (ID: 1): `{{parent.parent.an_attribute_name1}}` (equals `avalue1`)
+* an attribute of the first child collection (ID: 4): `{{parent.parent.a_collection_name1.an_attribute_name4}}` (will always equal null, since this collection is ephemeral)
+* an attribute of the first child collection item (ID: 5): `{{parent.parent.a_collection_name1.5.an_attribute_name4}}` (equals `avalue4`)
+* an attribute of the first element of the first child collection item (ID: 6): `{{parent.parent.a_collection_name1.5.an_element_name3.an_attribute_name5}}` (equals `avalue5`)
+
+Starting from the "collection item"  `AnElementName3`:
+
+* an attribute (on self): `{{an_attribute_name5}}` (equals `avalue5`)
+* an attribute of the first child element (ID: 2): `{{parent.parent.an_element_name1.an_attribute_name2}}` (equals `avalue2`)
+* an attribute of the root element (ID: 1): `{{parent.parent.an_attribute_name1}}` (equals `avalue1`)
+* an attribute of the first child collection (ID: 4): `{{parent.parent.a_collection_name1.an_attribute_name4}}` (will always equal null, since this collection is ephemeral)
+* an attribute of the first child collection item (ID: 5): `{{parent.parent.a_collection_name1.5.an_attribute_name4}}` (equals `avalue4`)
+
+> Note: when navigating up from a "collection item", its parent is not the [ephemeral] collection itself, but the parent of that [ephemeral] collection.
