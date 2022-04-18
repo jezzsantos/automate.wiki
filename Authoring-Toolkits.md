@@ -1,9 +1,10 @@
 # Patterns
 
-**Concept**: A "Pattern" describes a reusable coding pattern in a codebase, both in terms of its structure and its rules of usage.
+**Concept**: A "Pattern" describes a reusable coding pattern in a codebase, in terms of its structure, its variance and its usage.
+* Most software concepts can be represented conceptually as just boxes and lines, with some notation for cardinality  (i.e. OneToOne, OneToMany).
 * Every existing coding pattern (in a codebase) manifests itself in either just code files (or a particular programming language), or in a combination of code and configuration files - depending on the programming languages and the runtimes being used. 
-* Any "Pattern" can be modeled as hierarchy of "Element"(s), where each element can have one or more child elements of it own - a graph of related elements.
-* The variance in a coding pattern (when required to be applied to one or more use cases) can be described in the configuration of one or more "Attribute"(s) on one or more of the elements within the pattern. Elements will have a cardinality of use (eg. OneOnlyOne, OneToMany, ManyToMany etc).
+* Any "Pattern" can be modeled structurally as hierarchy of "Element"(s), where each element can have one or more child elements of it own - describing a directed graph of related elements.
+* The variance in a coding pattern (when applied to one or more use cases) can be described in the configuration of one or more "Attribute"(s) on one or more of the "Element"(s) within the pattern.
 * Each element in the pattern can be associated with its own custom "Automation" that can read the structure and variance of the pattern, and can then perform operations with this data, to adapt/augment/generate/configure code and configuration assets in a real codebase to realise use cases. This automation is only executed when the pattern is "applied" to a real use case.
 * "Validation" Rules and constraints can be defined anywhere in the pattern and its structure, and they are enforced so that the configuration of a pattern maintains its intended integrity when applied to real use cases.
 
