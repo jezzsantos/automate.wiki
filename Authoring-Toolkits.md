@@ -42,7 +42,7 @@ The configuration of a pattern describes a conceptual model of your coding patte
 
 The simplest coding pattern, used for a single use case, probably does not need much structure (hierarchy) or variance (attributes) to represent it. Since generating the code for it can all be hardcoded into one or more templates (with no variance). However, if a pattern is to be used for multiple use cases, some variance needs to be captured and configured by the person applying the actual use case. This is where a hierarchy of elements, attributes and automation come to play to make a model of the pattern.
 
-Try to define the high level concepts about your coding pattern (in a hierarchy), not necessarily representing detailed coding concepts like functions and variables, but more like at the component/module level. Then decorate your hierarchy with attributes to describe what varies and on which concepts that variance would naturally be attributed to. Construct elements (OneOnlyOne) and collections (ZeroToOne, OneToMany, ManyToMany, etc) to help model your pattern.
+Try to define the high level concepts about your coding pattern (in a hierarchy), not necessarily representing detailed coding concepts like functions and variables, but more like at the component/module level. Then decorate your hierarchy with attributes to describe what varies and on which concepts that variance would naturally be attributed to. Construct elements (ZeroToOne) and collections (ZeroToMany) to help model your pattern and its instancing rules.
 
 Every pattern already has a single versioned root element, which initially has no attributes defined for it, except a `DisplayName` and an empty `Description`.
 
@@ -72,7 +72,7 @@ To delete an existing attribute: `automate edit delete-attribute "<NAME>" --asch
 
 ### Add elements
 
-**Concept**: An "Element" is a means to represent some relational hierarchy in a use case, a means to relate one concept to another. Elements can be nested. An element can have a cardinality of `ZeroOrOne` or `OneAndOnlyOne`, which determines whether it must exist when the pattern is applied. 
+**Concept**: An "Element" is a means to represent some relational hierarchy in a use case, a means to relate one concept to another. Elements can be nested. An element can have a cardinality of `ZeroOrOne` or `One`, which determines whether it must exist when the pattern is applied. 
 
 > Use a collection instead of an element, if you want to represent other kinds of relationships (`ZeroToMany` or `OneOrMany`).
 
@@ -84,7 +84,7 @@ To add a new element to any element/collection in the pattern: `automate edit ad
 
 > The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
 
-> The `--isrequired` is an optional parameter that defines whether the element is required or not. By default it is true.
+> The `--isrequired` is an optional parameter that defines whether the element is required (`One`) or not (`ZeroToOne`). By default it is true (`One`).
 
 ### Update elements (coming later)
 
@@ -92,7 +92,7 @@ To add a new element to any element/collection in the pattern: `automate edit ad
 
 ### Add collections
 
-**Concept**: A "Collection" is a special case of an "Element" that allows a use case to represent a collection of concepts (i.e. elements). A collection is essentially an element with a choice of cardinality (`ZeroOrMany`, `OneOrMany`). When it is applied in a use case, multiple instances of the element (described by the collection) are instantiated as (`OneAndOnly`) elements.
+**Concept**: A "Collection" is a special case of an "Element" that allows a use case to represent a collection of concepts. A collection is essentially an element with a choice of cardinality (`ZeroOrMany`, `OneOrMany`). When it is applied in a use case, multiple instances of the element (described by the collection) are instantiated as (`One`) elements.
 
 To add a new collection to any element/collection in the pattern: `automate edit add-collection "<NAME>" --aschildof "{<ANEXPRESSION>}"
 
@@ -102,7 +102,7 @@ To add a new collection to any element/collection in the pattern: `automate edit
 
 > The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
 
-> The `--isrequired` is an optional parameter that defines whether the collection must have at least item within it. By default it is false.
+> The `--isrequired` is an optional parameter that defines whether the collection must have at least item within it (`OneToMany`) or not (`ZeroToMany`). By default it is false (`ZeroToMany`).
 
 ### Update collections (coming later)
 
