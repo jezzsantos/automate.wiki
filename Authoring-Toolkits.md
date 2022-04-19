@@ -72,9 +72,9 @@ To delete an existing attribute: `automate edit delete-attribute "<NAME>" --asch
 
 ### Add elements
 
-**Concept**: An "Element" is a means to represent some relational hierarchy in a use case, a means to relate one concept to another. Elements can be nested. An element has a fixed cardinality of `Single` (One-And-Only-One instance). Therefore, it must exist when the pattern is applied. 
+**Concept**: An "Element" is a means to represent some relational hierarchy in a use case, a means to relate one concept to another. Elements can be nested. An element can have a cardinality of `ZeroOrOne` or `OneAndOnlyOne`, which determines whether it must exist when the pattern is applied. 
 
-> Add a collection instead of an element, if you want to represent other kinds of relationships.
+> Use a collection instead of an element, if you want to represent other kinds of relationships (`ZeroToMany` or `OneOrMany`).
 
 To add a new element to any element/collection in the pattern: `automate edit add-element "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
@@ -84,15 +84,17 @@ To add a new element to any element/collection in the pattern: `automate edit ad
 
 > The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
 
+> The `--isrequired` is an optional parameter that defines whether the element is required or not. By default it is true.
+
 ### Update elements (coming later)
 
 ### Delete elements (coming later)
 
 ### Add collections
 
-**Concept**: A "Collection" is a special case of an "Element" that allows a use case to represent a collection of concepts (i.e. elements). A collection is essentially an element with a choice of cardinality (`ZeroOrOne`, `ZeroOrMany`, `OneOrMany`). When it is applied in a use case, multiple instances of the element (described by the collection) are instantiated as (`Single`) elements.
+**Concept**: A "Collection" is a special case of an "Element" that allows a use case to represent a collection of concepts (i.e. elements). A collection is essentially an element with a choice of cardinality (`ZeroOrMany`, `OneOrMany`). When it is applied in a use case, multiple instances of the element (described by the collection) are instantiated as (`OneAndOnly`) elements.
 
-To add a new collection to any element/collection in the pattern: `automate edit add-collection "<NAME>" --aschildof "{<ANEXPRESSION>}" --ality ZeroOrMany`
+To add a new collection to any element/collection in the pattern: `automate edit add-collection "<NAME>" --aschildof "{<ANEXPRESSION>}"
 
 > The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the element to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
@@ -100,7 +102,7 @@ To add a new collection to any element/collection in the pattern: `automate edit
 
 > The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
 
-> The `--ality` is an optional parameter that defines the cardinality of the collection. Valid values are `ZeroOrOne`, `ZeroOrMany`, `OneOrMany`. The default cardinality of a collection is `ZeroOrMany` if none is specified.
+> The `--isrequired` is an optional parameter that defines whether the collection must have at least item within it. By default it is false.
 
 ### Update collections (coming later)
 
