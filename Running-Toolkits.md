@@ -55,6 +55,8 @@ You can view the current solution: `automate view solution` which will display t
 
 The configuration of a specific solution is dependent on the specific "Pattern" that is captured in the toolkit you are using.
 
+An existing solution (on a local machine) cannot be configured any further if its installed toolkit has been upgraded (on the local machine). In these cases the solution is required to be upgraded.
+
 All patterns have the same kind of meta-model behind them, that is, that all patterns have these characteristics:
 
 1. They all have a single root `Element`, and it has name.
