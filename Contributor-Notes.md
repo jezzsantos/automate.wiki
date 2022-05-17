@@ -15,6 +15,8 @@ To install the tool locally:
 
 # Publish to nuget.org:
 
+https://www.nuget.org/packages/automate
+
 1. Package the nuget: `dotnet pack --configuration Release /p:Version=x.x.x-preview CLI/CLI.csproj`
 1. Log into nuget.org, and upload the built package at: src/CLI/nupkg
 
