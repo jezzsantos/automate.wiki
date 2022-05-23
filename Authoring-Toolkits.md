@@ -52,6 +52,8 @@ Every pattern already has a single versioned root element, which initially has n
 
 To add a new attribute to any element/collection in the pattern: `automate edit add-attribute "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
+> The `<NAME>` must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection.
+
 > The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the attribute to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern
 
 > The `--isrequired` is an optional parameter that defines that the attribute must have a value when applied.
@@ -76,6 +78,8 @@ To update a existing attribute on any element/collection in the pattern: `automa
 
 > The `--isoneof "<VALUE1>;<VALUE2>;<VALUE3>"` is optional, and is a `;` delimited list of specific values that represent the only values for this attribute, when applied.
 
+> The `--name` is a new name for the attribute. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  element/collection or attribute on the `--aschildof` element/collection.
+
 ### Delete attributes
 
 To delete an existing attribute: `automate edit delete-attribute "<NAME>" --aschildof "{<ANEXPRESSION>}"`
@@ -86,9 +90,11 @@ To delete an existing attribute: `automate edit delete-attribute "<NAME>" --asch
 
 **Concept**: An "Element" is a means to represent some relational hierarchy in a use case, a means to relate one concept to another. Elements can be nested. An element can have a cardinality of `ZeroOrOne` or `One`, which determines whether it must exist when the pattern is applied. 
 
-> Use a collection instead of an element, if you want to represent other kinds of relationships (`ZeroToMany` or `OneOrMany`).
+**Note:** Use a collection instead of an element, if you want to represent other kinds of relationships (`ZeroToMany` or `OneOrMany`).
 
 To add a new element to any element/collection in the pattern: `automate edit add-element "<NAME>" --aschildof "{<ANEXPRESSION>}"`
+
+> The `<NAME>` must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  element/collection or attribute on the `--aschildof` element/collection.
 
 > The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the element to the root element. <ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
@@ -110,6 +116,8 @@ To update an existing element on any element/collection in the pattern: `automat
 
 > The `--isrequired` is an optional parameter that defines whether the element is required (`One`) or not required (`ZeroToOne`).
 
+>  The `--name` is a new name for the element. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection.
+
 ### Delete elements
 
 To delete an existing element on any element/collection in the pattern: `automate edit delete-element "<NAME>" --aschildof "{<ANEXPRESSION>}"`
@@ -118,7 +126,7 @@ To delete an existing element on any element/collection in the pattern: `automat
 
 ### Add collections
 
-**Concept**: A "Collection" is a special case of an "Element" that allows a use case to represent a collection of concepts. A collection is essentially an element with a choice of cardinality (`ZeroOrMany`, `OneOrMany`). When it is applied in a use case, multiple instances of the element (described by the collection) are instantiated as (`One`) elements.
+**Concept**: A "Collection" is a special case of an "Element" that allows a use case to represent a collection of concepts. A collection is essentially an element with a choice of cardinality (`ZeroOrMany`, `OneOrMany`). When it is applied in a use case, multiple instances of the element (described by the collection) are instantiated as (required `One`) elements.
 
 To add a new collection to any element/collection in the pattern: `automate edit add-collection "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
@@ -141,6 +149,8 @@ To update an existing collection on any element/collection in the pattern: `auto
 > The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
 
 > The `--isrequired` is an optional parameter that defines whether the collection must have at least one item within it (`OneToMany`) or not required (`ZeroToMany`).
+
+> The `--name` is a new name for the collection. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection.
 
 ### Delete collections
 
@@ -168,7 +178,7 @@ To capture a piece of code: `automate edit add-codetemplate "<FILEPATH>" --aschi
 
 > The `--name` is an optional friendly name of the code template, which will be used to reference the code template when it is connected to automation later. If no name is specified, an automatic name is assigned to this code template.
 
-### Edit code templates (coming later)
+### Editing code templates (coming later)
 
 ### Delete code templates
 
@@ -245,6 +255,8 @@ To delete any existing command on any element/collection in the pattern: `automa
 > The `<COMMANDNAME>` is the name of an existing command on the `--aschildof` element/collection.
 
 >  The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are deleting the command from the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+
+**Note:** Deleting a command that is referenced by a launch point (anywhere in the pattern) will remove that command identifier from the launch point configuration.
 
 ### Add launch points
 
