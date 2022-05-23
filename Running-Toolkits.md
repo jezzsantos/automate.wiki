@@ -1,12 +1,12 @@
 # Toolkits
 
-**Concept**: A "Toolkit" is packaged Pattern, that is portable and sharable, and installable, and in a form that can be used by contributors on a codebase to get things done quicker by configuring them and having them execute automation. It can be source controlled, versioned, and upgraded. It is specific to one kind of codebase, or specific to a group of contributors of a specific codebase(s).
+**Concept**: A "Toolkit" is packaged Pattern, that is portable and sharable, installable, and in a form that can be used by contributors on a codebase to get things done quicker by configuring them and having them execute automation. It can be source controlled, versioned, and upgraded. It is specific to one kind of codebase, or specific to a group of contributors of a specific codebase(s).
 
 ## Obtaining a toolkit
 
 Toolkits come in `*.toolkit` files, and are obtained from their creators. For example: from a tech lead, or tech consultant.
 
-They can be emailed, dropped in slack, or downloaded from dropbox, or any other way files can be transferred to you. It is just a simple text file.
+They can be emailed, dropped in slack, downloaded from dropbox, or any other way files can be transferred to you. It is just a simple text file.
 
 ## Installing a toolkit
 
@@ -19,7 +19,7 @@ Then you need to have downloaded a `*.toolkit` file to your local machine. For e
 
 The toolkit will be installed and it will become the 'active' toolkit in use.
 
-> Once a toolkit has been installed into a codebase by anyone working on that codebase, it will be added to source control, and then be accessible to all contributors on a team. No need for every contributor to install the toolkit after this point. But every contributor will still need `automate` installed.
+> Once a toolkit has been installed into a codebase by anyone working on that codebase, it will be added to source control, and then be accessible to all contributors on a team. No need for every contributor to install the toolkit after this point. But every contributor will still need to have  `automate` installed.
 
 ## Listing installed toolkits
 
@@ -29,7 +29,7 @@ You can view all the installed toolkits in your codebase: `automate list toolkit
 
 Once a toolkit is installed, it can be used to create a 'Solution'. 
 
-**Concept**: A "Solution" is simply a instance of the toolkit being used. You can have more than one instance of a solution at any time. A solution notionally represents one use of a toolkit. 
+**Concept**: A "Solution" is simply an instance of the toolkit being used. You can have more than one instance of a solution at any time. A solution notionally represents one use of a toolkit. 
 
 So for example, if your toolkit created a new concept in your codebase called a "Banana", then each "Banana" would be contained in a solution of its own. If you wanted more Bananas in your codebase, then you create multiple solutions from the "Banana" toolkit.
 
@@ -49,17 +49,17 @@ To switch to using a specific solution: `automate run switch "<SOLUTIONID>"` whe
 
 ## Viewing the current solution
 
-You can view the current solution: `automate view solution` which will display the name of the solution, and its current configuration.
+You can view the current solution: `automate view solution` which will display the name of the solution and its current configuration.
 
 ## Configuring a solution
 
 The configuration of a specific solution is dependent on the specific "Pattern" that is captured in the toolkit you are using.
 
-An existing solution (on a local machine) cannot be configured any further if its installed toolkit has been upgraded (on the local machine). In these cases the solution is required to be upgraded.
+An existing solution (on a local machine) cannot be configured any further if its installed toolkit has been upgraded (on the local machine). In these cases, the solution is required to be upgraded.
 
-All patterns have the same kind of meta-model behind them, that is, that all patterns have these characteristics:
+All patterns have the same kind of meta-model behind them, that is, all patterns have these characteristics:
 
-1. They all have a single root `Element`, and it has name.
+1. They all have a single root `Element`, and it has a name.
 1. A root element can have one or more child `Element's (a hierarchy of elements)
 1. An element (root or child) can either be a single `Element` or a `Collection` of elements
 1. An element (root or child) can have one or more `Attribute`s
@@ -74,13 +74,13 @@ However, these are the common things you can do to any specific solution:
 
 `automate view solution` this will show you how the solution is configured right now.
 
-You can also ask the solution if it is currently in a "valid" state (i.e. if if requires further configuration): 
+You can also ask the solution if it is currently in a "valid" state (i.e. if it requires further configuration): 
 
 `automate view solution --todo` this will show you the current configuration, AND the meta-model of the pattern, AND it will show you any validation errors with the solution that need fixing right now.
 
 > You can examine the element/collection and attributes of the pattern to discover what configuration you may not have configured yet.
 
-> The validation rules will tell you what must be configured before the solution is in an "valid" state. Which is required if you want to execute any launch points on it.
+> The validation rules will tell you what must be configured before the solution is in a "valid" state. Which is required if you want to execute any launch points on it.
 
 ### Validating a solution
 
@@ -92,13 +92,20 @@ You can also validate specific items in the solution: `automate validate solutio
 
 ### Setting an attribute
 
-To set an attribute on any element (or any collection item) in the solution: `automate configure on "{<ANEXPRESSION>}" --and-set "<ANATTRIBUTENAME>=<VALUE>"` where `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing item in the solution, `<ANATTRIBUTENAME>` is the name of the attribute, and `<VALUE>` is the value you want to set.
+To set an attribute on any element (or any collection item) in the solution: `automate configure on "{<ANEXPRESSION>}" --and-set "<ANATTRIBUTENAME>=<VALUE>"` 
+
+- The `on <ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing item in the solution
+- The `--and-set <ANATTRIBUTENAME>=<VALUE>` is the name-value pair of the attribute and the value you wish to set to it. 
 
 > You can have many `--and-set "NAME=VALUE"` expressions as you like on the same element or collection item
 
+
 ### Configuring an element
 
-To add an element to any element (or any collection item) in the solution: `automate configure add "{<ANEXPRESSION>}"' where `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing parent item in the solution
+To add an element to any element (or any collection item) in the solution: `automate configure add "{<ANEXPRESSION>}" --and-set "<ANATTRIBUTENAME>=<VALUE>"`
+
+- The `add <ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing parent item in the solution
+- The `--and-set <ANATTRIBUTENAME>=<VALUE>` is the name-value pair of the attribute and the value you wish to set to it. 
 
 > You can also add as many `--and-set "NAME=VALUE"` expressions as you like on the same element or collection item to make configuring its attributes easier
 
@@ -106,7 +113,10 @@ To add an element to any element (or any collection item) in the solution: `auto
 
 ### Adding collection items
 
-To add a new item of a collection (a collection item) to any collection in the solution: `automate configure add-one-to "{<ANEXPRESSION>}"' where `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing parent collection in the solution
+To add a new item of a collection (a collection item) to any collection in the solution: `automate configure add-one-to "{<ANEXPRESSION>}" --and-set "<ANATTRIBUTENAME>=<VALUE>"`
+
+- The `add-one-to <ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing parent collection in the solution
+- The `--and-set <ANATTRIBUTENAME>=<VALUE>` is the name-value pair of the attribute and the value you wish to set to it. 
 
 > You can also add as many `--and-set "NAME=VALUE"` expressions as you like to the collection item to make configuring its attributes easier
 
@@ -118,9 +128,12 @@ To add a new item of a collection (a collection item) to any collection in the s
 
 You can view all the launch points on all the elements in the toolkit: `automate view toolkit` or you can see them in the command: `automate view solution --todo`
 
-> All launch points, require that the entire solution is "valid" before they are allowed to execute, no matter what element the launch point is configured on.
+> All launch points require that the entire solution is "valid" before they are allowed to execute, no matter what element the launch point is configured on.
 
-To execute a launch point on any element (or collection) in the solution: `automate execute command "<LAUNCHPOINTNAME>" --on "{<ANEXPRESSION>}"` where `<LAUNCHPOINTNAME>` is the name of the launch point defined on the respective `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing parent element/collection in the solution.
+To execute a launch point on any element (or collection) in the solution: `automate execute command "<LAUNCHPOINTNAME>" --on "{<ANEXPRESSION>}"` 
+
+- The `<LAUNCHPOINTNAME>` is the name of the launch point defined on the respective
+- The  `-on <ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing parent element/collection in the solution.
 
 > You can omit the `--on "{<ANEXPRESSION>}"` if the command is defined on the root element.
 
