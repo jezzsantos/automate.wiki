@@ -1,12 +1,12 @@
 # Patterns
 
 **Concept**: A "Pattern" describes a reusable coding pattern in a codebase, in terms of its structure, its variance and its usage.
-* Most software concepts can be represented conceptually as just boxes and lines, with some notation for cardinality  (i.e. OneToOne, OneToMany).
-* Every existing coding pattern (in a codebase) manifests itself in either just code files (or a particular programming language) or in a combination of code and configuration files - depending on the programming languages and the runtimes being used. 
-* Any "Pattern" can be modelled structurally as a hierarchy of "Element"(s), where each element can have one or more child elements of its own - describing a directed graph of related elements.
-* The variance in a coding pattern (when applied to one or more use cases) can be described in the configuration of one or more "Attribute"(s) on one or more of the "Element"(s) within the pattern.
-* Each element in the pattern can be associated with its own custom "Automation" that can read the structure and variance of the pattern, and can then perform operations with this data, to adapt/augment/generate/configure code and configuration assets in a real codebase to realise use cases. This automation is only executed when the pattern is "applied" to a real use case.
-* "Validation" Rules and constraints can be defined anywhere in the pattern and its structure, and they are enforced so that the configuration of a pattern maintains its intended integrity when applied to real use cases.
+1. Most software concepts can be represented conceptually as just boxes and lines, with some notation for cardinality  (i.e. OneToOne, OneToMany).
+2. Every existing coding pattern (in a codebase) manifests itself in either just code files (or a particular programming language) or in a combination of code and configuration files - depending on the programming languages and the runtimes being used. 
+3. Any "Pattern" can be modelled structurally as a hierarchy of "Element"(s), where each element can have one or more child elements of its own - describing a directed graph of related elements.
+4. The variance in a coding pattern (when applied to one or more use cases) can be described in the configuration of one or more "Attribute"(s) on one or more of the "Element"(s) within the pattern.
+5. Each element in the pattern can be associated with its own custom "Automation" that can read the structure and variance of the pattern, and can then perform operations with this data, to adapt/augment/generate/configure code and configuration assets in a real codebase to realise use cases. This automation is only executed when the pattern is "applied" to a real use case.
+6. "Validation" Rules and constraints can be defined anywhere in the pattern and its structure, and they are enforced so that the configuration of a pattern maintains its intended integrity when applied to real use cases.
 
 ## Capture a new pattern
 
@@ -52,33 +52,34 @@ Every pattern already has a single versioned root element, which initially has n
 
 To add a new attribute to any element/collection in the pattern: `automate edit add-attribute "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
-> The `<NAME>` must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection.
+- The `<NAME>` must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection.
 
-> The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the attribute to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the attribute to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern
 
-> The `--isrequired` is an optional parameter that defines that the attribute must have a value when applied.
+- The `--isrequired` is an optional parameter that defines that the attribute must have a value when applied.
 
-> The `--isoftype "string"` optional parameter defines the data type of the attribute. Valid values are: `string`, `bool`, `int`, `decimal`, `DateTime`. The default is `string` when `--isoftype` is not defined.
+- The `--isoftype "string"` optional parameter defines the data type of the attribute. Valid values are: `string`, `bool`, `int`, `decimal`, `DateTime`. The default is `string` when `--isoftype` is not defined.
 
-> The `--defaultvalueis "<AVALUE>"` is optional. If defined, it must match the `--isoftype`, and must match `--isoneof` (if defined).
+- The `--defaultvalueis "<AVALUE>"` is optional. If defined, it must match the `--isoftype`, and must match `--isoneof` (if defined).
 
-> The `--isoneof "<VALUE1>;<VALUE2>;<VALUE3>"` is optional, and is a `;` delimited list of specific values that represent the only values for this attribute, when applied.
+- The `--isoneof "<VALUE1>;<VALUE2>;<VALUE3>"` is optional, and is a `;` delimited list of specific values that represent the only values for this attribute, when applied.
+
 
 ### Update attributes
 
 To update a existing attribute on any element/collection in the pattern: `automate edit update-attribute "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
-> The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are updating the attribute on the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are updating the attribute on the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern
 
-> The `--isrequired` is an optional parameter that defines that the attribute must have a value.
+- The `--isrequired` is an optional parameter that defines that the attribute must have a value.
 
-> The `--isoftype "string"` optional parameter defines the data type of the attribute. Valid values are: `string`, `bool`, `int`, `decimal`, `DateTime`. The default is `string` when `--isoftype` is not defined.
+- The `--isoftype "string"` optional parameter defines the data type of the attribute. Valid values are: `string`, `bool`, `int`, `decimal`, `DateTime`. The default is `string` when `--isoftype` is not defined.
 
-> The `--defaultvalueis "<AVALUE>"` is optional. If defined, it must match the `--isoftype`, and must match `--isoneof` (if defined).
+- The `--defaultvalueis "<AVALUE>"` is optional. If defined, it must match the `--isoftype`, and must match `--isoneof` (if defined).
 
-> The `--isoneof "<VALUE1>;<VALUE2>;<VALUE3>"` is optional, and is a `;` delimited list of specific values that represent the only values for this attribute, when applied.
+- The `--isoneof "<VALUE1>;<VALUE2>;<VALUE3>"` is optional, and is a `;` delimited list of specific values that represent the only values for this attribute, when applied.
 
-> The `--name` is a new name for the attribute. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  element/collection or attribute on the `--aschildof` element/collection.
+- The `--name` is a new name for the attribute. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  element/collection or attribute on the `--aschildof` element/collection.
 
 ### Delete attributes
 
@@ -90,39 +91,40 @@ To delete an existing attribute: `automate edit delete-attribute "<NAME>" --asch
 
 **Concept**: An "Element" is a means to represent some relational hierarchy in a use case, a means to relate one concept to another. Elements can be nested. An element can have a cardinality of `ZeroOrOne` or `One`, which determines whether it must exist when the pattern is applied. 
 
-**Note:** Use a collection instead of an element, if you want to represent other kinds of relationships (`ZeroToMany` or `OneOrMany`).
+>  Use a collection instead of an element, if you want to represent other kinds of relationships (`ZeroToMany` or `OneOrMany`).
 
 To add a new element to any element/collection in the pattern: `automate edit add-element "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
-> The `<NAME>` must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  element/collection or attribute on the `--aschildof` element/collection.
+- The `<NAME>` must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  element/collection or attribute on the `--aschildof` element/collection.
 
-> The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the element to the root element. <ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the element to the root element. <ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-> The `--displayedas` is an optional parameter that defines how the element might be displayed in a user interface.
+- The `--displayedas` is an optional parameter that defines how the element might be displayed in a user interface.
 
-> The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
+- The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
 
-> The `--isrequired` is an optional parameter that defines whether the element is required (`One`) or not required (`ZeroToOne`). By default it is true (`One`).
+- The `--isrequired` is an optional parameter that defines whether the element is required (`One`) or not required (`ZeroToOne`). By default it is true (`One`).
+
 
 ### Update elements
 
 To update an existing element on any element/collection in the pattern: `automate edit update-element "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
-> The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are updating the element on the root element. <ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are updating the element on the root element. <ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-> The `--displayedas` is an optional parameter that defines how the element might be displayed in a user interface.
+- The `--displayedas` is an optional parameter that defines how the element might be displayed in a user interface.
 
-> The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
+- The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
 
-> The `--isrequired` is an optional parameter that defines whether the element is required (`One`) or not required (`ZeroToOne`).
+- The `--isrequired` is an optional parameter that defines whether the element is required (`One`) or not required (`ZeroToOne`).
 
->  The `--name` is a new name for the element. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection.
+-  The `--name` is a new name for the element. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection.
 
 ### Delete elements
 
 To delete an existing element on any element/collection in the pattern: `automate edit delete-element "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
-> The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are deleting the element from the root element. <ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are deleting the element from the root element. <ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
 ### Add collections
 
@@ -130,33 +132,34 @@ To delete an existing element on any element/collection in the pattern: `automat
 
 To add a new collection to any element/collection in the pattern: `automate edit add-collection "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
-> The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the element to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the element to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-> The `--displayedas` is an optional parameter that defines how the element might be displayed in a user interface.
+- The `--displayedas` is an optional parameter that defines how the element might be displayed in a user interface.
 
-> The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
+- The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
 
-> The `--isrequired` is an optional parameter that defines whether the collection must have at least one item within it (`OneToMany`) or not required (`ZeroToMany`). By default it is false (`ZeroToMany`).
+- The `--isrequired` is an optional parameter that defines whether the collection must have at least one item within it (`OneToMany`) or not required (`ZeroToMany`). By default it is false (`ZeroToMany`).
+
 
 ### Update collections
 
 To update an existing collection on any element/collection in the pattern: `automate edit update-collection "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
-> The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are updating the collection on the root element. <ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are updating the collection on the root element. <ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-> The `--displayedas` is an optional parameter that defines how the element might be displayed in a user interface.
+- The `--displayedas` is an optional parameter that defines how the element might be displayed in a user interface.
 
-> The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
+- The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
 
-> The `--isrequired` is an optional parameter that defines whether the collection must have at least one item within it (`OneToMany`) or not required (`ZeroToMany`).
+- The `--isrequired` is an optional parameter that defines whether the collection must have at least one item within it (`OneToMany`) or not required (`ZeroToMany`).
 
-> The `--name` is a new name for the collection. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection.
+- The `--name` is a new name for the collection. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection.
 
 ### Delete collections
 
 To delete an existing collection on any element/collection in the pattern: `automate edit delete-collection "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
-> The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are deleting the collection from the root element. <ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are deleting the collection from the root element. <ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
 ## Configuring pattern automation
 
@@ -172,11 +175,12 @@ There are several concepts here. The first is "Commands" which can enact things 
 
 To capture a piece of code: `automate edit add-codetemplate "<FILEPATH>" --aschildof {<ANEXPRESSION>}"`
 
-> The `FILEPATH` is a relative path to an existing code file locally.
+- The `FILEPATH` is a relative path to an existing code file locally.
 
-> The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the code template to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the code template to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-> The `--name` is an optional friendly name of the code template, which will be used to reference the code template when it is connected to automation later. If no name is specified, an automatic name is assigned to this code template.
+- The `--name` is an optional friendly name of the code template, which will be used to reference the code template when it is connected to automation later. If no name is specified, an automatic name is assigned to this code template.
+
 
 ### Editing code templates (coming later)
 
@@ -184,9 +188,10 @@ To capture a piece of code: `automate edit add-codetemplate "<FILEPATH>" --aschi
 
 To delete an existing code template: `automate edit delete-codetemplate "<TEMPLATENAME>" --aschildof {<ANEXPRESSION>}"`
 
-> The `TEMPLATENAME` is the name of an existing code template on the `--aschildof` element/collection.
+- The `TEMPLATENAME` is the name of an existing code template on the `--aschildof` element/collection.
 
-> The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are deleting the code template from the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are deleting the code template from the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+
 
 ### Add code template commands
 
@@ -196,29 +201,31 @@ To delete an existing code template: `automate edit delete-codetemplate "<TEMPLA
 
 To add a new code template command to any element/collection in the pattern: `automate edit add-codetemplate-command "<CODETEMPLATENAME>" --aschildof "{<ANEXPRESSION>}" --withpath "~/apath/afilename.anextension"`
 
-> The `<CODETEMPLATENAME>` is the name of an existing code template that must exist on the `--aschildof` element/collection.
+- The `<CODETEMPLATENAME>` is the name of an existing code template that must exist on the `--aschildof` element/collection.
 
-> The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the command to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the command to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-> The `--withpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
+- The `--withpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
 
-> The `--astearoff` optionally defines that the rendered code will only be generated, if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code is only rendered the first time the command is executed. 
+- The `--astearoff` optionally defines that the rendered code will only be generated, if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code is only rendered the first time the command is executed. 
 
-> The `--name` optionally defines a name for the command. If none is given, a default name will be derived for the command.
+- The `--name` optionally defines a name for the command. If none is given, a default name will be derived for the command.
+
 
 ### Update code template commands
 
 To update an existing code template command on any element/collection in the pattern: `automate edit update-codetemplate-command "<COMMANDNAME>" --aschildof "{<ANEXPRESSION>}"`
 
-> The `<COMMANDNAME>` is the name of an existing command on the `--aschildof` element/collection.
+- The `<COMMANDNAME>` is the name of an existing command on the `--aschildof` element/collection.
 
-> The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are updating a command on the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are updating a command on the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-> The `--withpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
+- The `--withpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
 
-> The `--astearoff` defines that the rendered code will only be generated if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code is only rendered the first time the command is executed. 
+- The `--astearoff` defines that the rendered code will only be generated if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code is only rendered the first time the command is executed. 
 
-> The `--name` optionally defines a new name for the command.
+- The `--name` optionally defines a new name for the command.
+
 
 ### Add CLI commands
 
@@ -226,37 +233,40 @@ To update an existing code template command on any element/collection in the pat
 
 To add a new CLI command to any element/collection in the pattern: `automate edit add-cli-command "<APPLICATIONNAME>" --aschildof "{<ANEXPRESSION>}"`
 
-> The `<APPLICATIONNAME>` can be a name of the program already in the PATH of the machine, or a fully qualified path to the program on the local machine.
+- The `<APPLICATIONNAME>` can be a name of the program already in the PATH of the machine, or a fully qualified path to the program on the local machine.
 
-> The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the command to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the command to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-> The `--arguments <ARGUMENTS>` describes the arguments to pass to the program. Double-quotes in the arguments must be escaped with double-quotes. The arguments may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), which will be resolved when the command is applied.
+- The `--arguments <ARGUMENTS>` describes the arguments to pass to the program. Double-quotes in the arguments must be escaped with double-quotes. The arguments may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), which will be resolved when the command is applied.
 
-> The `--name` optionally defines a name for the command. If none is given, a default name will be derived for the command.
+- The `--name` optionally defines a name for the command. If none is given, a default name will be derived for the command.
+
 
 ### Update CLI commands
 
 To update an existing CLI command on any element/collection in the pattern: `automate edit update-cli-command "<COMMANDNAME>" --aschildof "{<ANEXPRESSION>}"`
 
-> The `<COMMANDNAME>` is the name of an existing command on the `--aschildof` element/collection.
+- The `<COMMANDNAME>` is the name of an existing command on the `--aschildof` element/collection.
 
->  The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are updating the command to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+-  The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are updating the command to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
->  The `--ApplicationName <APPLICATIONNAME>` can be a name of the program already in the PATH of the machine, or a fully qualified path to the program on the local machine.
+-  The `--ApplicationName <APPLICATIONNAME>` can be a name of the program already in the PATH of the machine, or a fully qualified path to the program on the local machine.
 
-> The `--arguments <ARGUMENTS>` describes the arguments to pass to the program. Double-quotes in the arguments must be escaped with double-quotes. The arguments may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), which will be resolved when the command is applied.
+- The `--arguments <ARGUMENTS>` describes the arguments to pass to the program. Double-quotes in the arguments must be escaped with double-quotes. The arguments may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), which will be resolved when the command is applied.
 
-> The `--name` optionally defines a new name for the command.
+- The `--name` optionally defines a new name for the command.
+
 
 ### Delete any commands
 
 To delete any existing command on any element/collection in the pattern: `automate edit delete-command "<COMMANDNAME>" --aschildof "{<ANEXPRESSION>}"`
 
-> The `<COMMANDNAME>` is the name of an existing command on the `--aschildof` element/collection.
+- The `<COMMANDNAME>` is the name of an existing command on the `--aschildof` element/collection.
 
->  The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are deleting the command from the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+-  The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are deleting the command from the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-**Note:** Deleting a command that is referenced by a launch point (anywhere in the pattern) will remove that command identifier from the launch point configuration.
+
+> Deleting a command that is referenced by a launch point (anywhere in the pattern) will remove that command identifier from the launch point configuration.
 
 ### Add launch points
 
@@ -266,33 +276,35 @@ To delete any existing command on any element/collection in the pattern: `automa
 
 To add a new launch point to any element/collection in the pattern: `automate edit add-command-launchpoint "<COMMANDIDENTIFIERS>" --aschildof "{<ANEXPRESSION>}"`
 
-> The `<COMMANDIDENTIFIERS>` is either a `;` delimited list of command identifiers (on the target element/collection) or it can be `*` to indicate that you want to add all the commands (on the target element/collection). By using `*` you can update the list to add or remove any commands that have changed.
+- The `<COMMANDIDENTIFIERS>` is either a `;` delimited list of command identifiers (on the target element/collection) or it can be `*` to indicate that you want to add all the commands (on the target element/collection). By using `*` you can update the list to add or remove any commands that have changed.
 
-> The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the launch point to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the launch point to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-> The `--name` optionally defines a friendly name for the launch point. If none is given, a default name will be derived for the launch point.
+- The `--name` optionally defines a friendly name for the launch point. If none is given, a default name will be derived for the launch point.
+
 
 ### Update launch points
 
 To update an existing launch point on any element/collection in the pattern: `automate edit update-command-launchpoint "<LAUNCHPOINTNAME>" --aschildof "{<ANEXPRESSION>}" --add "<COMMANDIDENTIFIERS>"` 
 
-> The `<LAUNCHPOINTNAME>` is the name of an existing launch point on the `--aschildof` element/collection.
+- The `<LAUNCHPOINTNAME>` is the name of an existing launch point on the `--aschildof` element/collection.
 
-> The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are updating a launch point on the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are updating a launch point on the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-> The `--add <COMMANDIDENTIFIERS>` is either a `;` delimited list of command identifiers (on the target element/collection) or it can be `*` to indicate that you want to add all the commands (on the target element/collection). By using `*` you can update the list to add or remove any commands that have changed.
+- The `--add <COMMANDIDENTIFIERS>` is either a `;` delimited list of command identifiers (on the target element/collection) or it can be `*` to indicate that you want to add all the commands (on the target element/collection). By using `*` you can update the list to add or remove any commands that have changed.
 
-> The `--from` optionally points to another element/collection in the pattern where the commands are located. If this is omitted, then it is assumed that the commands exist on the `--aschildof` element/collection.
+- The `--from` optionally points to another element/collection in the pattern where the commands are located. If this is omitted, then it is assumed that the commands exist on the `--aschildof` element/collection.
 
-> The `--name` optionally defines a new name for the launch point.
+- The `--name` optionally defines a new name for the launch point.
+
 
 ### Delete launch points
 
 To delete an existing launch point on any element/collection in the pattern: `automate edit delete-command-launchpoint "<LAUNCHPOINTNAME>" --aschildof "{<ANEXPRESSION>}"`
 
-> The `<LAUNCHPOINTNAME>` is the name of an existing launch point on the `--aschildof` element/collection.
+- The `<LAUNCHPOINTNAME>` is the name of an existing launch point on the `--aschildof` element/collection.
 
->  The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are deleting the launch point from the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+-  The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are deleting the launch point from the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
 
 # Pattern Expressions
@@ -427,4 +439,4 @@ Starting from the "collection item"  `AnElementName3`:
 * an attribute of the first child collection (ID: 4): `{{parent.parent.a_collection_name1.an_attribute_name4}}` (will always equal null, since this collection is ephemeral)
 * an attribute of the first child collection item (ID: 5): `{{parent.parent.a_collection_name1.5.an_attribute_name4}}` (equals `avalue4`)
 
-> Note: when navigating up from a "collection item", its parent is not the [ephemeral] collection itself, but the parent of that [ephemeral] collection.
+> When navigating up from a "collection item", its parent is not the [ephemeral] collection itself, but the parent of that [ephemeral] collection.
