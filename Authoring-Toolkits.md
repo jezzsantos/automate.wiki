@@ -440,3 +440,19 @@ Starting from the "collection item"  `AnElementName3`:
 * an attribute of the first child collection item (ID: 5): `{{parent.parent.a_collection_name1.5.an_attribute_name4}}` (equals `avalue4`)
 
 > When navigating up from a "collection item", its parent is not the [ephemeral] collection itself, but the parent of that [ephemeral] collection.
+
+## Templating Functions
+
+As part of any expression, you can also use any language feature of Scriban, found in [this reference](https://github.com/scriban/scriban/blob/master/doc/language.md)
+
+For example, conditional `if` statements, `for` statements, and other common operations and functions.
+
+Scriban also supports numerous [built-in functions](https://github.com/scriban/scriban/blob/master/doc/builtins.md) for strings and other data types.
+
+For example, to convert an expression to lowercase, you would do something like: `{{model.an_attribute_name | string.downcase}}`
+
+Automate adds the following additional custom functions:
+
+* CamelCase: `{{model.an_attribute_name | automate.camelcase}}` to convert any string value to a camel-cased string, where the first letter of each word in the string is lowercased, and all spaces are removed.
+
+* PascalCase: `{{model.an_attribute_name | automate.pascalcase}}` to convert any string value to a pascal-cased string, where the first letter of each word in the string is uppercased, and all spaces are removed.
