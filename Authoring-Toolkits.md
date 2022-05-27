@@ -14,7 +14,12 @@ In a terminal, navigate to the root of your source codebase.
 
 Create your pattern: `automate create pattern "<PATTERNNAME>"`
 
-> The `<PATTERNNAME>` is the name of the new pattern. The name can only contain alphanumerical characters and the `.` character.
+- The `<PATTERNNAME>` is the name of the new pattern. The name can only contain alphanumerical characters and the `.` character.
+
+- The `--displayedas` is an optional parameter that defines how the pattern might be displayed in a user interface.
+
+- The `--describedas` is an optional parameter that defines how the pattern might be displayed in a user interface.
+
 
 This will create a new pattern, with a root element of the same name, and will set it as the "current" pattern for subsequent editing.
 
@@ -45,6 +50,16 @@ The simplest coding pattern, used for a single use-case, probably does not need 
 Try to define the high-level concepts about your coding pattern (in a hierarchy), not necessarily representing detailed coding concepts like functions and variables, but more like at the component/module level. Then decorate your hierarchy with attributes to describe what varies and to which concepts that variance would naturally be attributed. Construct elements (ZeroToOne) and collections (ZeroToMany) to help model your pattern and its instancing rules.
 
 Every pattern already has a single versioned root element, which initially has no attributes defined for it, except a `DisplayName` and an empty `Description`.
+
+### Update pattern
+
+To update the pattern: `automate edit update-pattern`
+
+- The `--name` is an optional parameter and must be alphanumeric, can contain the following additional characters:`._` characters.
+
+- The `--displayedas` is an optional parameter that defines how the pattern might be displayed in a user interface.
+
+- The `--describedas` is an optional parameter that defines how the pattern might be displayed in a user interface.
 
 ### Add attributes
 
