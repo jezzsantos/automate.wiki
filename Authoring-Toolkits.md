@@ -67,7 +67,7 @@ To update the pattern: `automate edit update-pattern`
 
 To add a new attribute to any element/collection in the pattern: `automate edit add-attribute "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
-- The `<NAME>` must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection.
+- The `<NAME>` must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName or `Description`.
 
 - The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the attribute to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern
 
@@ -94,7 +94,7 @@ To update a existing attribute on any element/collection in the pattern: `automa
 
 - The `--isoneof "<VALUE1>;<VALUE2>;<VALUE3>"` is optional, and is a `;` delimited list of specific values that represent the only values for this attribute, when applied.
 
-- The `--name` is a new name for the attribute. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  element/collection or attribute on the `--aschildof` element/collection.
+- The `--name` is a new name for the attribute. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  element/collection or attribute on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName or `Description`.
 
 ### Delete attributes
 
@@ -110,7 +110,7 @@ To delete an existing attribute: `automate edit delete-attribute "<NAME>" --asch
 
 To add a new element to any element/collection in the pattern: `automate edit add-element "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
-- The `<NAME>` must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  element/collection or attribute on the `--aschildof` element/collection.
+- The `<NAME>` must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  element/collection or attribute on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName or `Description`.
 
 - The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the element to the root element. <ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
@@ -133,7 +133,7 @@ To update an existing element on any element/collection in the pattern: `automat
 
 - The `--isrequired` is an optional parameter that defines whether the element is required (`One`) or not required (`ZeroToOne`).
 
--  The `--name` is a new name for the element. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection.
+-  The `--name` is a new name for the element. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName or `Description`.
 
 ### Delete elements
 
@@ -146,6 +146,8 @@ To delete an existing element on any element/collection in the pattern: `automat
 **Concept**: A "Collection" is a special case of an "Element" that allows a use case to represent a collection of concepts. A collection is essentially an element with a choice of cardinality (`ZeroOrMany`, `OneOrMany`). When it is applied in a use case, multiple instances of the element (described by the collection) are instantiated as (required `One`) elements.
 
 To add a new collection to any element/collection in the pattern: `automate edit add-collection "<NAME>" --aschildof "{<ANEXPRESSION>}"`
+
+- The `<NAME>` must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  element/collection or attribute on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName or `Description`.
 
 - The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the element to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
@@ -168,7 +170,7 @@ To update an existing collection on any element/collection in the pattern: `auto
 
 - The `--isrequired` is an optional parameter that defines whether the collection must have at least one item within it (`OneToMany`) or not required (`ZeroToMany`).
 
-- The `--name` is a new name for the collection. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection.
+- The `--name` is a new name for the collection. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName or `Description`.
 
 ### Delete collections
 
