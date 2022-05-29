@@ -27,6 +27,6 @@ https://www.nuget.org/packages/automate
 1. Set the release title: `vx.x.x-preview`
 1. Attach the build nupget package from `src/CLI/nupkg`
 1. Download the `Linux-64 Binary` and `OSX-64 Binary` build artifacts from the last successful build (of the #vx.x.x-preview commit)
-1. Attach the zip files to the draft release
+1. Attach those zip files to the draft release
 1. Tick: pre-release
 1. Publish release
