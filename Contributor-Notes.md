@@ -1,11 +1,11 @@
-# Create a new version
+# Create a new Release
 
 1. Update the `<PackageVersion>x.x.x-preview</PackageVersion>` property in `CLI.csproj`.
 1. Commit message `#vx.x.x-preview`
 1. Tag the commit `vx.x.x-preview`
 1. Push commit and tags
 
-# Install and test locally
+## Install and test locally
 
 To install the tool locally:
 
@@ -13,7 +13,7 @@ To install the tool locally:
 1. Uninstall existing tool: `dotnet tool uninstall --global automate`
 1. Install the local tool: `dotnet tool install --global --add-source CLI\nupkg automate --version x.x.x-preview`
 
-# Publish to nuget.org:
+## Publish to nuget.org:
 
 https://www.nuget.org/packages/automate
 
@@ -21,7 +21,7 @@ https://www.nuget.org/packages/automate
 1. Log into nuget.org, and upload the built package at: `src/CLI/nupkg`
 
 
-# Create a GitHub Release
+## Create a GitHub Release
 
 1. Create a new Draft Release: https://github.com/jezzsantos/automate/releases
 1. Set the release title: `vx.x.x-preview`
