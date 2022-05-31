@@ -55,7 +55,7 @@ Every pattern already has a single versioned root element, which initially has n
 
 To update the pattern: `automate edit update-pattern`
 
-- The `--name` is an optional parameter and must be alphanumeric, can contain the following additional characters:`._` characters.
+- The `--name` is an optional parameter and must be alphanumeric and can contain the following additional characters:`._`.
 
 - The `--displayedas` is an optional parameter that defines how the pattern might be displayed in a user interface.
 
@@ -67,7 +67,7 @@ To update the pattern: `automate edit update-pattern`
 
 To add a new attribute to any element/collection in the pattern: `automate edit add-attribute "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
-- The `<NAME>` must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName or `Description`.
+- The `<NAME>` must be alphanumeric and can contain the following additional characters:`._`. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName` or `Description`.
 
 - The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the attribute to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern
 
@@ -82,11 +82,11 @@ To add a new attribute to any element/collection in the pattern: `automate edit 
 
 ### Update attributes
 
-To update a existing attribute on any element/collection in the pattern: `automate edit update-attribute "<NAME>" --aschildof "{<ANEXPRESSION>}"`
+To update an existing attribute on any element/collection in the pattern: `automate edit update-attribute "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
 - The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are updating the attribute on the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern
 
-- The `--isrequired` optionally defines that the attribute must have a value or not.
+- The `--isrequired` optionally defines whether the attribute must have a value or not.
 
 - The `--isoftype "string"` optionally defines the new data type of the attribute. Valid values are: `string`, `bool`, `int`, `decimal`, `DateTime`. The default is `string` when `--isoftype` is not defined.
 
@@ -94,7 +94,7 @@ To update a existing attribute on any element/collection in the pattern: `automa
 
 - The `--isoneof "<VALUE1>;<VALUE2>;<VALUE3>"` optionally defines new choices, and is a `;` delimited list of specific values that represent the only values for this attribute, when applied.
 
-- The `--name` optionally defines a new name for the attribute. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  element/collection or attribute on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName or `Description`.
+- The `--name` optionally defines a new name for the attribute. It must be alphanumeric and can contain the following additional characters:`._`. The name must not be the same as any existing element/collection or attribute on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName` or `Description`.
 
 ### Delete attributes
 
@@ -110,7 +110,7 @@ To delete an existing attribute: `automate edit delete-attribute "<NAME>" --asch
 
 To add a new element to any element/collection in the pattern: `automate edit add-element "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
-- The `<NAME>` must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  element/collection or attribute on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName or `Description`.
+- The `<NAME>` must be alphanumeric and can contain the following additional characters:`._`. The name must not be the same as any existing element/collection or attribute on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName` or `Description`.
 
 - The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the element to the root element. <ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
@@ -118,7 +118,9 @@ To add a new element to any element/collection in the pattern: `automate edit ad
 
 - The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
 
-- The `--isrequired` is an optional parameter that defines whether the element is required (`One`) or not required (`ZeroToOne`). By default it is true (`One`).
+- The `--isrequired` is an optional parameter that defines whether the element is required (`Cardinality=One`) or not required (`Cardinality=ZeroToOne`). By default, it is true (`Cardinality=One`).
+
+- The `--autocreate` is an optional parameter that defines whether an instance of the element will be created automatically when the pattern is applied. By default, it is true if `--isrequired` is true, and false if `--isrequired` is false.
 
 
 ### Update elements
@@ -133,7 +135,9 @@ To update an existing element on any element/collection in the pattern: `automat
 
 - The `--isrequired` optionally defines whether the element is required (`One`) or not required (`ZeroToOne`).
 
--  The `--name` optionally defines a new name for the element. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName or `Description`.
+- The `--name` optionally defines a new name for the element. It must be alphanumeric and can contain the following additional characters:`._`. The name must not be the same as any existing attribute or element/collection on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName` or `Description`.
+
+-  The `--autocreate` is an optional parameter that defines whether an instance of the element will be created automatically when the pattern is applied.
 
 ### Delete elements
 
@@ -147,7 +151,7 @@ To delete an existing element on any element/collection in the pattern: `automat
 
 To add a new collection to any element/collection in the pattern: `automate edit add-collection "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
-- The `<NAME>` must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  element/collection or attribute on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName or `Description`.
+- The `<NAME>` must be alphanumeric and can contain the following additional characters:`._`. The name must not be the same as any existing element/collection or attribute on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName` or `Description`.
 
 - The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the element to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
@@ -155,7 +159,9 @@ To add a new collection to any element/collection in the pattern: `automate edit
 
 - The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
 
-- The `--isrequired` is an optional parameter that defines whether the collection must have at least one item within it (`OneToMany`) or not required (`ZeroToMany`). By default it is false (`ZeroToMany`).
+- The `--isrequired` is an optional parameter that defines whether the collection must have at least one item within it (`Cardinality=OneToMany`) or not required (`Cardinality=ZeroToMany`). By default, it is false (`Cardinality=ZeroToMany`).
+
+- The `--autocreate` is an optional parameter that defines whether an instance of the collection will be created automatically when the pattern is applied. By default, it is true if `--isrequired` is true, and false if `--isrequired` is false.
 
 
 ### Update collections
@@ -170,7 +176,9 @@ To update an existing collection on any element/collection in the pattern: `auto
 
 - The `--isrequired`optionally defines whether the collection must have at least one item within it (`OneToMany`) or not required (`ZeroToMany`).
 
-- The `--name` optionally defines a new name for the collection. It must be alphanumeric, can contain the following additional characters:`._` characters. The name must not be the same as any existing  attribute or element/collection on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName or `Description`.
+- The `--name` optionally defines a new name for the collection. It must be alphanumeric and can contain the following additional characters:`._`. The name must not be the same as any existing attribute or element/collection on the `--aschildof` element/collection. Must also not be named `Id`, or `DisplayName` or `Description`.
+
+- The `--autocreate` is an optional parameter that defines whether an instance of the collection will be created automatically when the pattern is applied.
 
 ### Delete collections
 
@@ -201,7 +209,7 @@ To capture a piece of code: `automate edit add-codetemplate "<FILEPATH>" --aschi
 
 ### Editing code templates
 
-**Concept**: Once a code template has been added to a pattern it will then need to be annotated with [Templating Expressions](#Templating-Expressions). The code template exists inside the pattern (file structure), but editing of it will need to be done in an external editor program (i.e. notepad.exe).
+**Concept**: Once a code template has been added to a pattern it will then need to be annotated with [Templating Expressions](#Templating-Expressions). The code template exists inside the pattern (file structure), but the editing of it will need to be done in an external editor program (i.e. notepad.exe).
 
 To edit the contents of an existing code template: `automate edit codetemplate "<TEMPLATENAME>" --with "<APPLICATIONNAME>" --aschildof {<ANEXPRESSION>}"`
 
@@ -259,7 +267,7 @@ To update an existing code template command on any element/collection in the pat
 
 ### Add CLI commands
 
-**Concept**: A "CLI Command" is simply a type of automation that executes another command line program (with arguments).
+**Concept**: A "CLI Command" is simply a type of automation that executes another command-line program (with arguments).
 
 To add a new CLI command to any element/collection in the pattern: `automate edit add-cli-command "<APPLICATIONNAME>" --aschildof "{<ANEXPRESSION>}"`
 
@@ -267,7 +275,7 @@ To add a new CLI command to any element/collection in the pattern: `automate edi
 
 - The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the command to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-- The `--arguments <ARGUMENTS>` describes the arguments to pass to the program. Double-quotes in the arguments must be escaped with double-quotes. The arguments may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), which will be resolved when the command is applied.
+- The `--arguments <ARGUMENTS>` optionally defines the arguments to pass to the program. Double-quotes in the arguments must be escaped with double-quotes. The arguments may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), which will be resolved when the command is applied.
 
 - The `--name` optionally defines a name for the command. If none is given, a default name will be derived for the command.
 
@@ -477,12 +485,16 @@ As part of any expression, you can also use any language feature of Scriban, fou
 
 For example, conditional `if` statements, `for` statements, and other common operations and functions.
 
-Scriban also supports numerous [built-in functions](https://github.com/scriban/scriban/blob/master/doc/builtins.md) for strings and other data types.
+Scriban also supports numerous [built-in functions](https://github.com/scriban/scriban/blob/master/doc/builtins.md) for strings and other common data types.
 
-For example, to convert an expression to lowercase, you would do something like: `{{model.an_attribute_name | string.downcase}}`
+For example, to convert an expression to lowercase, you would write something like: `{{model.an_attribute_name | string.downcase}}`
 
 Automate adds the following additional custom functions:
 
-* CamelCase: `{{model.an_attribute_name | automate.camelcase}}` to convert any string value to a camel-cased string, where the first letter of each word in the string is lowercased, and all spaces are removed.
+* **CamelCase**: `{{model.an_attribute_name | string.camelcase}}` to convert any string value to a camel-cased string, where the first letter of each word in the string is lowercased, and all spaces are removed.
 
-* PascalCase: `{{model.an_attribute_name | automate.pascalcase}}` to convert any string value to a pascal-cased string, where the first letter of each word in the string is uppercased, and all spaces are removed.
+* **PascalCase**: `{{model.an_attribute_name | string.pascalcase}}` to convert any string value to a pascal-cased string, where the first letter of each word in the string is uppercased, and all spaces are removed.
+
+* **ToPlural**: `{{model.an_attribute_name | string.to_plural}}` to convert any string value to its pluralized form.  (e.g. duck -> ducks)
+
+* **ToSingular**: `{{model.an_attribute_name | string.to_singular}}` to convert any string to its singular form. (e.g. ducks -> duck)
