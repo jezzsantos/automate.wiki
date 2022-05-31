@@ -505,4 +505,4 @@ Automate adds the following additional custom functions:
 
 * **CamelSingular**: `{{model.an_attribute_name | string.camelsingular}}` to convert any string to its camel-cased singularized form. (e.g. Ducks -> duck)
 
-* **PascalSingular**: `{{model.an_attribute_name | string.pascalsingular}}` to convert any string to its pascal-cased singularized form. (e.g. Ducks -> duck)
+* **PascalSingular**: `{{model.an_attribute_name | string.pascalsingular}}` to convert any string to its pascal-cased singularized form. (e.g. ducks -> Duck)
