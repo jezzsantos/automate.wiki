@@ -495,6 +495,14 @@ Automate adds the following additional custom functions:
 
 * **PascalCase**: `{{model.an_attribute_name | string.pascalcase}}` to convert any string value to a pascal-cased string, where the first letter of each word in the string is uppercased, and all spaces are removed.
 
-* **ToPlural**: `{{model.an_attribute_name | string.to_plural}}` to convert any string value to its pluralized form.  (e.g. duck -> ducks)
+* **Pluralize**: `{{model.an_attribute_name | string.pluralize}}` to convert any string value to its pluralized form.  (e.g. duck -> ducks)
 
-* **ToSingular**: `{{model.an_attribute_name | string.to_singular}}` to convert any string to its singular form. (e.g. ducks -> duck)
+* **Singularize**: `{{model.an_attribute_name | string.singularize}}` to convert any string to its singular form. (e.g. ducks -> duck)
+
+* **CamelPlural**: `{{model.an_attribute_name | string.camelplural}}` to convert any string value to its camel-cased and pluralized form.  (e.g. Duck -> ducks)
+
+* **PascalPlural**: `{{model.an_attribute_name | string.pascalplural}}` to convert any string value to its pascal-cased pluralized form.  (e.g. duck -> Ducks)
+
+* **CamelSingular**: `{{model.an_attribute_name | string.camelsingular}}` to convert any string to its camel-cased singularized form. (e.g. Ducks -> duck)
+
+* **PascalSingular**: `{{model.an_attribute_name | string.pascalsingular}}` to convert any string to its pascal-cased singularized form. (e.g. Ducks -> duck)
