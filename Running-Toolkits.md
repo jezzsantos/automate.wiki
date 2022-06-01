@@ -151,7 +151,7 @@ Then you will need to upgrade any solutions that you may have created from the p
 
 ### Breaking changes
 
-When you try to upgrade a solution with a toolkit that contains breaking changes in it (from the last version of the toolkit), the upgrade of the solution will fail. (A breaking change is indicated using semantic versioning detection). This is because the toolkit may now have a configuration that is will not be compatible with the configuration of the existing solution. It is impossible to tell automatically what is compatible and what is not. For example, the existing solution may have configuration in it that is no longer used by the new toolkit, or the new toolkit may require new configuration that the solution does not have yet. There are many cases where these incompatibilities can be automatically resolved in the upgrade process, but there are equally some cases that cannot be resolved automatically, and you would need to detect and resolve them yourself.
+When you try to upgrade a solution with a toolkit that contains breaking changes in it (from the last version of the toolkit), the upgrade of the solution will fail. (A breaking change is indicated using semantic versioning detection). This is because the toolkit may now have a configuration that may not be compatible with the configuration of the existing solution. It is impossible to tell automatically what is compatible and what is not. For example, the existing solution may have configuration that is no longer used by the new toolkit, or the new toolkit may require new configuration that the solution does not have yet. There are many cases where these incompatibilities can be automatically resolved in the upgrade process, but there are equally some cases that cannot be resolved automatically, and you would need to detect and resolve them yourself.
 
 It is however possible to "force" the automatic upgrade process (despite the breaking changes) using the `--force` option. 
 
@@ -183,34 +183,34 @@ If we were to ask for the configuration of this solution (`automate view solutio
 
 ```
 {
-    "id": "1",
-    "an_attribute_name1": "avalue1",
-    "an_element_name1": {
-        "id": "2",
-        "an_element_name2": {
-            "id": "3"
+    "Id": "1",
+    "AnAttributeName1": "avalue1",
+    "AnElementName1": {
+        "Id": "2",
+        "AnElementName2": {
+            "Id": "3"
         }
     },
-    "a_collection_name1": {
-        "id": "4",
-        "an_attribute_name2": null,
-        "items": [{
-                "id": "5",
-                "an_attribute_name2": "avalue2",
-                "an_element_name3": {
-                    "id": "6",
+    "aCollectionName1": {
+        "Id": "4",
+        "AnAttributeName2": null,
+        "Items": [{
+                "Id": "5",
+                "AnAttributeName2": "avalue2",
+                "AnElementName3": {
+                    "Id": "6",
                 }
             }, {
-                "id": "7",
-                "an_attribute_name2": "avalue2",
-                "an_element_name3": {
-                    "id": "8",
+                "Id": "7",
+                "AnAttributeName2": "avalue2",
+                "AnElementName3": {
+                    "Id": "8",
                 }
             }, {
-                "id": "9",
-                "an_attribute_name2": "avalue2",
-                "an_element_name3": {
-                    "id": "10",
+                "Id": "9",
+                "AnAttributeName2": "avalue2",
+                "AnElementName3": {
+                    "Id": "10",
                 }
             }
         ]
@@ -220,7 +220,9 @@ If we were to ask for the configuration of this solution (`automate view solutio
 
 Examples solution references:
 
-(ignoring the "snake_casing" of items you see in the configuration above right now, and the nominal values of the "Id" properties)
+>  The casing of elements and collection is as they are defined in the pattern. However, the casing of the built-in properties, such as: `Id`, and `Items` are always PascalCased.
+
+(ignoring the nominal values of the "Id" properties)
 
 * the root element (ID: 1): `{APatternName}`
 * the first child element (ID: 2): `{APatternName.AnElementName1}`
