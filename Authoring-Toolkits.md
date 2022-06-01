@@ -452,6 +452,8 @@ Examples of templating references:
 
 > The casing of elements and collection is as they are defined in the pattern. However, the casing of the built-in properties, such as: `Id`, and `Items` are always PascalCased.
 
+(ignoring the nominal values of the "Id" properties)
+
 Starting from the root element (`APatternName`):
 
 * an attribute (on self): `{{AnAttributeName1}}` (equals `avalue1`)
