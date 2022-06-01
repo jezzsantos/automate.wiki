@@ -1,6 +1,7 @@
 # Patterns
 
 **Concept**: A "Pattern" describes a reusable coding pattern in a codebase, in terms of its structure, its variance and its usage.
+
 1. Most software concepts can be represented conceptually as just boxes and lines, with some notation for cardinality  (i.e. OneToOne, OneToMany).
 2. Every existing coding pattern (in a codebase) manifests itself in either just code files (or a particular programming language) or in a combination of code and configuration files - depending on the programming languages and the runtimes being used. 
 3. Any "Pattern" can be modelled structurally as a hierarchy of "Element"(s), where each element can have one or more child elements of its own - describing a directed graph of related elements.
@@ -12,7 +13,7 @@
 
 In a terminal, navigate to the root of your source codebase.
 
-Create your pattern: `automate create pattern "<PATTERNNAME>"`
+Create a new pattern: `automate create pattern "<PATTERNNAME>"`
 
 - The `<PATTERNNAME>` is the name of the new pattern. The name can only contain alphanumerical characters and the `.` character.
 
@@ -25,7 +26,9 @@ This will create a new pattern, with a root element of the same name, and will s
 
 ## Switching patterns
 
-If you have multiple patterns going, you can switch between them using their name: `automate edit switch pattern "<PATTERNNAME>"`
+If you have multiple patterns going, you can switch between them using their name:
+
+`automate edit switch pattern "<PATTERNNAME>"`
 
 You can view all the patterns in your codebase: `automate list patterns` 
 
@@ -235,17 +238,17 @@ To delete an existing code template: `automate edit delete-codetemplate "<TEMPLA
 
 **Concept**: A "Code Template Command" is simply a type of automation that executes a "Code Template". This automation must be wired up to a "Code Template", and a "Code Template" must have a "Code Template Command" wired to it, to be applied in any use case. This kind of command is responsible for deciding how to render the "Code Template" into the target codebase (where in the codebase, and how its named).
 
-**Concept**: After a code template is rendered into a codebase, an "Artifact Link" is defined for the location of the rendered code. This link is then tracked and maintained on subsequent executions of this command. This is useful if rendered files are later renamed, or the `--withpath` property of this command changes.
+**Concept**: After a code template is rendered into a codebase, an "Artifact Link" is defined for the location of the rendered code. This link is then tracked and maintained on subsequent executions of this command. This is useful if rendered files are later renamed, or the `--targetpath` property of this command changes.
 
-To add a new code template command to any element/collection in the pattern: `automate edit add-codetemplate-command "<CODETEMPLATENAME>" --aschildof "{<ANEXPRESSION>}" --withpath "~/apath/afilename.anextension"`
+To add a new code template command to any element/collection in the pattern: `automate edit add-codetemplate-command "<CODETEMPLATENAME>" --aschildof "{<ANEXPRESSION>}" --targetpath "~/apath/afilename.anextension"`
 
 - The `<CODETEMPLATENAME>` is the name of an existing code template that must exist on the `--aschildof` element/collection.
 
 - The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the command to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-- The `--withpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
+- The `--targetpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
 
-- The `--astearoff` optionally defines that the rendered code will only be generated, if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code is only rendered the first time the command is executed. 
+- The `--oneoff` optionally defines that the rendered code will only be generated, if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code is only rendered the first time the command is executed. 
 
 - The `--name` optionally defines a name for the command. If none is given, a default name will be derived for the command.
 
@@ -258,9 +261,9 @@ To update an existing code template command on any element/collection in the pat
 
 - The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are updating a command on the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-- The `--withpath` optionally defines a new full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
+- The `--targetpath` optionally defines a new full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
 
-- The `--astearoff` optionally defines that the rendered code will only be generated if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code is only rendered the first time the command is executed. 
+- The `--oneoff` optionally defines that the rendered code will only be generated if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code is only rendered the first time the command is executed. 
 
 - The `--name` optionally defines a new name for the command.
 
@@ -379,10 +382,9 @@ Examples pattern references:
 
 * A templating expression is a reference to a specific "item" (node) in a configured solution.
 * The expression always references the value of an attribute in the solution. References to elements/collections don't have values.
-* The expression is always wrapped in double-curly braces. It starts with a `{{` and ends with a `}}`
-* The expression can begin with the anchor `model.` 
+* The expression is always wrapped in double curly braces. It starts with a `{{` and ends with a `}}`
 * The expression is always relative to the current "item" (node) on the configured solution. 
-* The expression can include the reference `.parent` to access its' ancestry, starting from its' self.
+* The expression can include the reference `.Parent` to access its' ancestry, starting from its' self.
 * Each part of the expression is separated by a period `.`
 
 ## Example templating expressions
@@ -406,39 +408,39 @@ If we were to ask for the configuration of this solution (`automate view solutio
 
 ```
 {
-    "id": "1",
-    "an_attribute_name1": "avalue1",
-    "an_element_name1": {
-        "id": "2",
-        "an_attribute_name2": "avalue2",
-        "an_element_name2": {
-            "id": "3"
-            "an_attribute_name3": "avalue3",
+    "Id": "1",
+    "AnAttributeName1": "avalue1",
+    "AnElementName1": {
+        "Id": "2",
+        "AnAttributeName2": "avalue2",
+        "AnElementName2": {
+            "Id": "3"
+            "AnAttributeName3": "avalue3",
         }
     },
-    "a_collection_name1": {
-        "id": "4",
-        "an_attribute_name4": null,
-        "items": [{
-                "id": "5",
-                "an_attribute_name4": "avalue4",
-                "an_element_name3": {
-                    "id": "6",
-                    "an_attribute_name5": "avalue5",
+    "ACollectionName1": {
+        "Id": "4",
+        "AnAttributeName4": null,
+        "Items": [{
+                "Id": "5",
+                "AnAttributeName4": "avalue4",
+                "AnElementName3": {
+                    "Id": "6",
+                    "AnAttributeName5": "avalue5",
                 }
             }, {
-                "id": "7",
-                "an_attribute_name4": "avalue4",
-                "an_element_name3": {
-                    "id": "8",
-                    "an_attribute_name5": "avalue5",
+                "Id": "7",
+                "AnAttributeName4": "avalue4",
+                "AnElementName3": {
+                    "Id": "8",
+                    "AnAttributeName5": "avalue5",
                 }
             }, {
-                "id": "9",
-                "an_attribute_name4": "avalue4",
-                "an_element_name3": {
-                    "id": "10",
-                    "an_attribute_name5": "avalue5",
+                "Id": "9",
+                "AnAttributeName4": "avalue4",
+                "AnElementName3": {
+                    "Id": "10",
+                    "AnAttributeName5": "avalue5",
                 }
             }
         ]
@@ -446,36 +448,36 @@ If we were to ask for the configuration of this solution (`automate view solutio
 }
 ```
 
-Examples templating references:
+Examples of templating references:
 
-(notice the "snake_casing" of items you see in the configuration above right now, and just ignoring the fabricated values of the "Id" properties)
+> The casing of elements and collection is as they are defined in the pattern. However, the casing of the built-in properties, such as: `Id`, and `Items` are always PascalCased.
 
 Starting from the root element (`APatternName`):
 
-* an attribute (on self): `{{an_attribute_name1}}` (equals `avalue1`)
-* an attribute of the first child element (ID: 2): `{{an_element_name1.an_attribute_name2}}` (equals `avalue2`)
-* an attribute of the first grand-child element (ID: 3): `{{an_element_name1.an_element_name2.an_attribute_name3}}` (equals `avalue3`)
-* an attribute of the first child collection (ID: 4): `{{a_collection_name1.an_attribute_name4}}` (will always equal null, since this collection is ephemeral)
-* an attribute of the first child collection item (ID: 5): `{{a_collection_name1.5.an_attribute_name4}}` (equals `avalue4`)
-* an attribute of the first element of the first child collection item (ID: 6): `{{a_collection_name1.5.an_element_name3.an_attribute_name5}}` (equals `avalue5`)
-* an attribute of the first element of the last child collection item (ID: 9): `{{a_collection_name1.9.an_element_name3.an_attribute_name5}}` (equals `avalue5`)
+* an attribute (on self): `{{AnAttributeName1}}` (equals `avalue1`)
+* an attribute of the first child element (ID: 2): `{{AnElementName1.AnAttributeName2}}` (equals `avalue2`)
+* an attribute of the first grand-child element (ID: 3): `{{AnElementName1.AnElementName2.AnAttributeName3}}` (equals `avalue3`)
+* an attribute of the first child collection (ID: 4): `{{ACollectionName1.AnAttributeName4}}` (will always equal null, since this collection is ephemeral)
+* an attribute of the first child collection item (ID: 5): `{{ACollectionName1.5.AnAttributeName4}}` (equals `avalue4`)
+* an attribute of the first element of the first child collection item (ID: 6): `{{ACollectionName1.5.AnElementName3.AnAttributeName5}}` (equals `avalue5`)
+* an attribute of the first element of the last child collection item (ID: 9): `{{ACollectionName1.9.AnElementName3.AnAttributeName5}}` (equals `avalue5`)
 
 Starting from the element `AnElementName2`:
 
-* an attribute (on self): `{{an_attribute_name3}}` (equals `avalue3`)
-* an attribute of the first child element (ID: 2): `{{parent.an_attribute_name2}}` (equals `avalue2`)
-* an attribute of the root element (ID: 1): `{{parent.parent.an_attribute_name1}}` (equals `avalue1`)
-* an attribute of the first child collection (ID: 4): `{{parent.parent.a_collection_name1.an_attribute_name4}}` (will always equal null, since this collection is ephemeral)
-* an attribute of the first child collection item (ID: 5): `{{parent.parent.a_collection_name1.5.an_attribute_name4}}` (equals `avalue4`)
-* an attribute of the first element of the first child collection item (ID: 6): `{{parent.parent.a_collection_name1.5.an_element_name3.an_attribute_name5}}` (equals `avalue5`)
+* an attribute (on self): `{{AnAttributeName3}}` (equals `avalue3`)
+* an attribute of the first child element (ID: 2): `{{Parent.AnAttributeName2}}` (equals `avalue2`)
+* an attribute of the root element (ID: 1): `{{Parent.Parent.AnAttributeName1}}` (equals `avalue1`)
+* an attribute of the first child collection (ID: 4): `{{Parent.Parent.ACollectionName1.AnAttributeName4}}` (will always equal null, since this collection is ephemeral)
+* an attribute of the first child collection item (ID: 5): `{{Parent.Parent.ACollectionName1.5.AnAttributeName4}}` (equals `avalue4`)
+* an attribute of the first element of the first child collection item (ID: 6): `{{Parent.Parent.ACollectionName1.5.AnElementName3.AnAttributeName5}}` (equals `avalue5`)
 
 Starting from the "collection item"  `AnElementName3`:
 
-* an attribute (on self): `{{an_attribute_name5}}` (equals `avalue5`)
-* an attribute of the first child element (ID: 2): `{{parent.parent.an_element_name1.an_attribute_name2}}` (equals `avalue2`)
-* an attribute of the root element (ID: 1): `{{parent.parent.an_attribute_name1}}` (equals `avalue1`)
-* an attribute of the first child collection (ID: 4): `{{parent.parent.a_collection_name1.an_attribute_name4}}` (will always equal null, since this collection is ephemeral)
-* an attribute of the first child collection item (ID: 5): `{{parent.parent.a_collection_name1.5.an_attribute_name4}}` (equals `avalue4`)
+* an attribute (on self): `{{AnAttributeName5}}` (equals `avalue5`)
+* an attribute of the first child element (ID: 2): `{{Parent.Parent.AnElementName1.AnAttributeName2}}` (equals `avalue2`)
+* an attribute of the root element (ID: 1): `{{Parent.Parent.AnAttributeName1}}` (equals `avalue1`)
+* an attribute of the first child collection (ID: 4): `{{Parent.Parent.ACollectionName1.AnAttributeName4}}` (will always equal null, since this collection is ephemeral)
+* an attribute of the first child collection item (ID: 5): `{{Parent.Parent.ACollectionName1.5.AnAttributeName4}}` (equals `avalue4`)
 
 > When navigating up from a "collection item", its parent is not the [ephemeral] collection itself, but the parent of that [ephemeral] collection.
 
@@ -487,22 +489,22 @@ For example, conditional `if` statements, `for` statements, and other common ope
 
 Scriban also supports numerous [built-in functions](https://github.com/scriban/scriban/blob/master/doc/builtins.md) for strings and other common data types.
 
-For example, to convert an expression to lowercase, you would write something like: `{{model.an_attribute_name | string.downcase}}`
+For example, to convert an expression to lowercase, you would write something like: `{{model.AnAttributeName | string.downcase}}`
 
 Automate adds the following additional custom functions:
 
-* **CamelCase**: `{{model.an_attribute_name | string.camelcase}}` to convert any string value to a camel-cased string, where the first letter of each word in the string is lowercased, and all spaces are removed.
+* **CamelCase**: `{{model.AnAttributeName | string.camelcase}}` to convert any string value to a camel-cased string, where the first letter of each word in the string is lowercased, and all spaces are removed.
 
-* **PascalCase**: `{{model.an_attribute_name | string.pascalcase}}` to convert any string value to a pascal-cased string, where the first letter of each word in the string is uppercased, and all spaces are removed.
+* **PascalCase**: `{{model.AnAttributeName | string.pascalcase}}` to convert any string value to a pascal-cased string, where the first letter of each word in the string is uppercased, and all spaces are removed.
 
-* **Pluralize**: `{{model.an_attribute_name | string.pluralize}}` to convert any string value to its pluralized form.  (e.g. duck -> ducks)
+* **Pluralize**: `{{model.AnAttributeName | string.pluralize}}` to convert any string value to its pluralized form.  (e.g. duck -> ducks)
 
-* **Singularize**: `{{model.an_attribute_name | string.singularize}}` to convert any string to its singular form. (e.g. ducks -> duck)
+* **Singularize**: `{{model.AnAttributeName | string.singularize}}` to convert any string to its singular form. (e.g. ducks -> duck)
 
-* **CamelPlural**: `{{model.an_attribute_name | string.camelplural}}` to convert any string value to its camel-cased and pluralized form.  (e.g. Duck -> ducks)
+* **CamelPlural**: `{{model.AnAttributeName | string.camelplural}}` to convert any string value to its camel-cased and pluralized form.  (e.g. Duck -> ducks)
 
-* **PascalPlural**: `{{model.an_attribute_name | string.pascalplural}}` to convert any string value to its pascal-cased pluralized form.  (e.g. duck -> Ducks)
+* **PascalPlural**: `{{model.AnAttributeName | string.pascalplural}}` to convert any string value to its pascal-cased pluralized form.  (e.g. duck -> Ducks)
 
-* **CamelSingular**: `{{model.an_attribute_name | string.camelsingular}}` to convert any string to its camel-cased singularized form. (e.g. Ducks -> duck)
+* **CamelSingular**: `{{model.AnAttributeName | string.camelsingular}}` to convert any string to its camel-cased singularized form. (e.g. Ducks -> duck)
 
-* **PascalSingular**: `{{model.an_attribute_name | string.pascalsingular}}` to convert any string to its pascal-cased singularized form. (e.g. ducks -> Duck)
+* **PascalSingular**: `{{model.AnAttributeName | string.pascalsingular}}` to convert any string to its pascal-cased singularized form. (e.g. ducks -> Duck)
