@@ -17,4 +17,4 @@ They will then deploy that toolkit to their team to use.
 
 ## [Runtime](Running-Toolkits)
 
-Contributors on a codebase will use `automate` to install a toolkit locally, and then run the toolkit over an existing codebase.
+Contributors on a codebase will use `automate` to install a toolkit locally, and then run the toolkit on an existing codebase to create and configure drafts that apply the templates and automation to the codebase.
