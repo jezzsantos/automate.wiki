@@ -90,37 +90,57 @@ At any time, you can validate the solution: `automate validate solution`
 
 You can also validate specific items in the solution: `automate validate solution on "{<ANEXPRESSION>}"` where `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing item in the solution.
 
-### Setting an attribute
+### Configuring an attribute
 
 To set an attribute on any element (or any collection item) in the solution: `automate configure on "{<ANEXPRESSION>}" --and-set "<ANATTRIBUTENAME>=<VALUE>"` 
 
-- The `on <ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing item in the solution
+- The `on <ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing element (or collection item) in the solution
 - The `--and-set <ANATTRIBUTENAME>=<VALUE>` is the name-value pair of the attribute and the value you wish to set to it. 
 
 > You can have many `--and-set "NAME=VALUE"` expressions as you like on the same element or collection item
 
 
-### Configuring an element
+### Adding an element
 
-To add an element to any element (or any collection item) in the solution: `automate configure add "{<ANEXPRESSION>}" --and-set "<ANATTRIBUTENAME>=<VALUE>"`
+If an element does not yet exist in the solution, you can add it. 
 
-- The `add <ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing parent item in the solution
+>  By default, all elements will be automatically created when their parent elements are created, but only if they are defined as`AutoCreate=true`.
+
+To add an element to any other element (or to any collection item) in the solution: `automate configure add "{<ANEXPRESSION>}" --and-set "<ANATTRIBUTENAME>=<VALUE>"`
+
+- The `ANEXPRESSION>` is an [Expression](#Solution-Expressions) to the non-existent element in the solution
 - The `--and-set <ANATTRIBUTENAME>=<VALUE>` is the name-value pair of the attribute and the value you wish to set to it. 
 
 > You can also add as many `--and-set "NAME=VALUE"` expressions as you like on the same element or collection item to make configuring its attributes easier
 
-> When an element of a solution is added, if it has any child elements/collections, those child elements/collections are not added by default. You need to add them separately.
+### Resetting an element
+
+To reset all the attributes of any element (or any collection item) in the solution:  `automate configure reset "{<ANEXPRESSION>}"`
+
+* The `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing element (or collection item) in the solution
 
 ### Adding collection items
 
-To add a new item of a collection (a collection item) to any collection in the solution: `automate configure add-one-to "{<ANEXPRESSION>}" --and-set "<ANATTRIBUTENAME>=<VALUE>"`
+To add a new item of a collection to any collection in the solution: `automate configure add-one-to "{<ANEXPRESSION>}" --and-set "<ANATTRIBUTENAME>=<VALUE>"`
 
-- The `add-one-to <ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing parent collection in the solution
+- The `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing collection in the solution
 - The `--and-set <ANATTRIBUTENAME>=<VALUE>` is the name-value pair of the attribute and the value you wish to set to it. 
 
 > You can also add as many `--and-set "NAME=VALUE"` expressions as you like to the collection item to make configuring its attributes easier
 
-> When an collection item is added, if it has any child elements/collections, those child elements/collections are not added by default. You need to add them separately.
+> When a collection item is added, if it has any child elements/collections, those child elements/collections are created by default if they are defined as `AutoCreate=true`. Otherwise, you need to add them separately.
+
+### Clearing collection items
+
+To clear all items of a collection in the solution: `automate configure clear "{<ANEXPRESSION>}"`
+
+- The `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing collection in the solution
+
+### Deleting elements, collections or collection items
+
+To delete an element, a collection, or an item of a collection in the solution: `automate configure delete "{<ANEXPRESSION>}"`
+
+- The `<ANEXPRESSION>` is an [Expression](#Solution-Expressions) to an existing element, collection or collection item in the solution
 
 ## Executing launch points
 
