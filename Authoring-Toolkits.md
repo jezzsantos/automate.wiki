@@ -380,10 +380,10 @@ Examples pattern references:
 
 # Templating Expressions
 
-* A templating expression is a reference to a specific "item" (node) in a configured solution.
-* The expression always references the value of an attribute in the solution. References to elements/collections don't have values.
+* A templating expression is a reference to a specific "item" (node) in a configured draft.
+* The expression always references the value of an attribute in the draft. References to elements/collections don't have values.
 * The expression is always wrapped in double curly braces. It starts with a `{{` and ends with a `}}`
-* The expression is always relative to the current "item" (node) on the configured solution. 
+* The expression is always relative to the current "item" (node) on the configured draft. 
 * The expression can include the reference `.Parent` to access its' ancestry, starting from its' self.
 * Each part of the expression is separated by a period `.`
 
@@ -404,7 +404,7 @@ Given this pattern (in a toolkit):
 ```
 Given that we have configured all instances of all elements and all attributes, AND we have added 3x instances of the `ACollectionName1` collection item.
 
-If we were to ask for the configuration of this solution (`automate view solution`), we would have a solution configured with items looking something like this:
+If we were to ask for the configuration of this draft (`automate view draft`), we would have a draft configured with items looking something like this:
 
 ```
 {
