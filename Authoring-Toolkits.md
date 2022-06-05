@@ -121,9 +121,9 @@ To add a new element to any element/collection in the pattern: `automate edit ad
 
 - The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
 
-- The `--isrequired` is an optional parameter that defines whether the element is required (`Cardinality=One`) or not required (`Cardinality=ZeroToOne`). By default, it is true (`Cardinality=One`).
+- The `--isrequired` is an optional parameter that defines whether the element is required (`Cardinality=One`) or not required (`Cardinality=ZeroToOne`). By default, it is `true` (`Cardinality=One`).
 
-- The `--autocreate` is an optional parameter that defines whether an instance of the element will be created automatically when the pattern is applied. By default, it is true if `--isrequired` is true, and false if `--isrequired` is false.
+- The `--autocreate` is an optional parameter that defines whether an instance of the element will be created automatically when the pattern is applied. By default, it is `true` if `--isrequired` is `true`, and `false` if `--isrequired` is `false`.
 
 
 ### Update elements
@@ -162,9 +162,9 @@ To add a new collection to any element/collection in the pattern: `automate edit
 
 - The `--describedas` is an optional parameter that defines how the element might be described in a user interface.
 
-- The `--isrequired` is an optional parameter that defines whether the collection must have at least one item within it (`Cardinality=OneToMany`) or not required (`Cardinality=ZeroToMany`). By default, it is false (`Cardinality=ZeroToMany`).
+- The `--isrequired` is an optional parameter that defines whether the collection must have at least one item within it (`Cardinality=OneToMany`) or not required (`Cardinality=ZeroToMany`). By default, it is `false` (`Cardinality=ZeroToMany`).
 
-- The `--autocreate` is an optional parameter that defines whether an instance of the collection will be created automatically when the pattern is applied. By default, it is true if `--isrequired` is true, and false if `--isrequired` is false.
+- The `--autocreate` is an optional parameter that defines whether an instance of the collection will be created automatically when the pattern is applied. By default, it is `true` if `--isrequired` is `true`, and `false` if `--isrequired` is `false`.
 
 
 ### Update collections
@@ -248,7 +248,7 @@ To add a new code template command to any element/collection in the pattern: `au
 
 - The `--targetpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
 
-- The `--isoneoff` optionally defines that the rendered code template will only be generated if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code template is only rendered the first time the command is executed. Default is true.
+- The `--isoneoff` optionally defines that the rendered code template will only be generated if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code template is only rendered the first time the command is executed. The default is `false`.
 
 - The `--name` optionally defines a name for the command. If none is given, a default name will be derived for the command.
 
