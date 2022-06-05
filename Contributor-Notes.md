@@ -1,6 +1,12 @@
+# Contributing Code
+
+1. Download this repo
+1. Install `Net5.0`
+1. Run all the tests
+
 # Create a new Release
 
-1. Update the `<PackageVersion>x.x.x-preview</PackageVersion>` property in `CLI.csproj`.
+1. Update the `<VersionPrefix>x.x.x-preview</VersionPrefix>` property in `CLI.csproj`.
 1. Commit message `#vx.x.x-preview`
 1. Tag the commit `vx.x.x-preview`
 1. Push commit and tags
