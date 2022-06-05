@@ -248,7 +248,7 @@ To add a new code template command to any element/collection in the pattern: `au
 
 - The `--targetpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
 
-- The `--oneoff` optionally defines that the rendered code will only be generated, if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code is only rendered the first time the command is executed. 
+- The `--isoneoff` optionally defines that the rendered code template will only be generated if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code template is only rendered the first time the command is executed. Default is true.
 
 - The `--name` optionally defines a name for the command. If none is given, a default name will be derived for the command.
 
@@ -263,7 +263,7 @@ To update an existing code template command on any element/collection in the pat
 
 - The `--targetpath` optionally defines a new full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
 
-- The `--oneoff` optionally defines that the rendered code will only be generated if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code is only rendered the first time the command is executed. 
+- The `--isoneoff` optionally defines that the rendered code template will only be generated if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code template is only rendered the first time the command is executed.
 
 - The `--name` optionally defines a new name for the command.
 
