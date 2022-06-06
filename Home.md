@@ -3,7 +3,7 @@ Want to learn more, take a look at our [Documentation](Documentation)
       ┌─┐┬ ┬┌┬┐┌─┐┌┬┐┌─┐┌┬┐┌─┐
       ├─┤│ │ │ │ ││││├─┤ │ ├┤ 
       ┴ ┴└─┘ ┴ └─┘┴ ┴┴ ┴ ┴ └─┘
-
+![Concept](https://github.com/jezzsantos/automate/raw/main/docs/Concept.png)
 
 # What problem does it solve?
 
