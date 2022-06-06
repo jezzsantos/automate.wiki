@@ -233,6 +233,19 @@ To delete an existing code template: `automate edit delete-codetemplate "<TEMPLA
 
 - The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are deleting the code template from the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
+### Test code templates
+
+**Concept**: Code templates contain content that may contain [Templating Expressions](#templating-expressions).  Once the template has been added to a pattern, thecontent can be tested with fake data to yield a test result. Fake data is arranged in the same structure of the pattern and values are populated in a sequential way. This data is then applied to the code template to give a test output. You can export this dummy data after the test, alter it manually, and then import it back to be used in a subsequent test. 
+
+To can test the contents of  an existing code template: `automate test codetemplate "<TEMPLATENAME>" --aschildof {<ANEXPRESSION>}"`
+
+- The `TEMPLATENAME` is the name of an existing code template on the `--aschildof` element/collection.
+
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are testing a code template on the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+
+- The `--export-data` optionally defines the relative path to a file that will be populated with the data that was used to test the template.
+
+- The `--import-data` optionally defines the relative path to a file containing test data (in JSON) in the same structure as the pattern, relative to the current code template. Use the `--export-data` option to get a starting point to work from.  
 
 ### Add code template commands
 
@@ -267,6 +280,19 @@ To update an existing code template command on any element/collection in the pat
 
 - The `--name` optionally defines a new name for the command.
 
+### Test code template commands
+
+**Concept**: Code template commands contain a "target path" that may contain [Templating Expressions](#templating-expressions).  Once the command has been added to a pattern, the target path can be tested with fake data to yield a test result. Fake data is arranged in the same structure of the pattern and values are populated in a sequential way. This data is then applied to the command to give a test output. You can export this dummy data after the test, alter it manually, and then import it back to be used in a subsequent test. 
+
+To can test the contents of  an existing code template command: `automate test codetemplate-command "<COMMANDNAME>" --aschildof {<ANEXPRESSION>}"`
+
+- The `COMMANDNAME` is the name of an existing command on the `--aschildof` element/collection.
+
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are testing a command on the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+
+- The `--export-data` optionally defines the relative path to a file that will be populated with the data that was used to test the template.
+
+- The `--import-data` optionally defines the relative path to a file containing test data (in JSON) in the same structure as the pattern, relative to the current code template. Use the `--export-data` option to get a starting point to work from.  
 
 ### Add CLI commands
 
