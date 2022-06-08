@@ -415,7 +415,7 @@ Examples pattern references:
 
 ## Example templating expressions
 
-Given this pattern (in a toolkit):
+Given a pattern (cmd: `automate view pattern`):
 ```
 - APatternName (root element)
     - AnAttributeName1 (attribute)
@@ -428,9 +428,9 @@ Given this pattern (in a toolkit):
         - AnElementName3 (element)
             - AnAttributeName5 (attribute)
 ```
-Given that we have configured all instances of all elements and all attributes, AND we have added 3x instances of the `ACollectionName1` collection item.
+And, given that we have configured all instances of all elements and all attributes with some value, AND we have added 3x items to `ACollectionName1`.
 
-If we were to ask for the configuration of this draft (`automate view draft`), we would have a draft configured with items looking something like this:
+If you can imagine that we were to ask for the configuration of a draft built with this toolkit (cmd: `automate view draft`), we would imagine having a draft configured something like this:
 
 ```
 {
