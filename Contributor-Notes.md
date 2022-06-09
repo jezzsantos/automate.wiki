@@ -1,7 +1,7 @@
 # Contributing Code
 
 1. Download this repo
-1. Install `Net5.0`
+1. Install `Net6.0`
 1. Run all the tests
 
 # Create a new Release
