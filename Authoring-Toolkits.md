@@ -1,13 +1,13 @@
 # Patterns
 
-**Concept**: A "Pattern" describes a reusable coding pattern in a codebase, in terms of its structure, its variance and its usage.
+**Concept**: A "Pattern" is used to describe an existing piece of software in a codebase, in terms of its structure, its variance, and its usage. Think of it as some higher-level model of some software, or software concept, that includes various lower-level components or abstractions.
 
-1. Most software concepts can be represented conceptually as just boxes and lines, with some notation for cardinality  (i.e. OneToOne, OneToMany).
-2. Every existing coding pattern (in a codebase) manifests itself in either just code files (or a particular programming language) or in a combination of code and configuration files - depending on the programming languages and the runtimes being used. 
-3. Any "Pattern" can be modelled structurally as a hierarchy of "Element"(s), where each element can have one or more child elements of its own - describing a directed graph of related elements.
-4. The variance in a coding pattern (when applied to one or more use cases) can be described in the configuration of one or more "Attribute"(s) on one or more of the "Element"(s) within the pattern.
-5. Each element in the pattern can be associated with its own custom "Automation" that can read the structure and variance of the pattern, and can then perform operations with this data, to adapt/augment/generate/configure code and configuration assets in a real codebase to realise use cases. This automation is only executed when the pattern is "applied" to a real use case.
-6. "Validation" Rules and constraints can be defined anywhere in the pattern and its structure, and they are enforced so that the configuration of a pattern maintains its intended integrity when applied to real use cases.
+1. **Language**: Most software concepts can be represented conceptually as just boxes and lines, with some notation for cardinality  (i.e. OneToOne, OneToMany). Every existing coding pattern (in a codebase) is physically manifested as either just code files (or a particular programming language) or in a combination of code and configuration files - depending on the programming languages and the runtimes being used. 
+2. **Structure**: Any "Pattern" can be modeled structurally as a hierarchy of "Element"(s), where each element can have one or more child "Elements" of its own - describing a directed graph of related elements.
+3. **Variance**: The variance in a coding pattern can be described by "Attributes" on one or more of the "Element(s)" within the pattern.
+4. **Automation**: Each "Element" in the pattern can be associated with its own custom "Automation" which can read the structure and variance of the pattern, and can then perform operations with the data in these attributes, to adapt/augment/generate/configure code and configuration assets in a real codebase to realize specific use-cases. 
+5. **Constraints**: "Validation" Rules and constraints can be defined anywhere in the pattern and its structure, and they are enforced so that the configuration of a pattern maintains its intended integrity when applied to real use-cases.
+6. **Draft**: Once a pattern is defined by its structure, automation, and constraints, it can then be used as a "Template" to create one or more individual use-cases. An individual use-case is represented in a "Draft" of the pattern. Each "Draft" can then be configured with data from a specific use-case, which can then be "applied" to another codebase. Multiple drafts of the same pattern are then maintained.
 
 ## Capture a new pattern
 
@@ -46,13 +46,16 @@ You can view the detailed configuration of the pattern: `automate view pattern -
 
 ## Configuring pattern structure
 
-The configuration of a pattern describes a conceptual model of your coding pattern.
+The structure of a pattern describes a conceptual model of your coding pattern.
 
-The simplest coding pattern, used for a single use-case, probably does not need much structure (hierarchy) or variance (attributes) to represent it. Since generating the code for it can all be hardcoded into one or more templates (with no variance). However, if a pattern is to be used for multiple use cases, some variance needs to be captured and configured by the person applying the actual use case. This is where a hierarchy of elements, attributes and automation come to play to make a model of the pattern.
+* The simplest coding pattern, used for a single use-case, probably does not need much structure (hierarchy) or variance (attributes) to represent it. Since generating the code for it can all be hardcoded into one or more code templates (with no variance). 
 
-Try to define the high-level concepts about your coding pattern (in a hierarchy), not necessarily representing detailed coding concepts like functions and variables, but more like at the component/module level. Then decorate your hierarchy with attributes to describe what varies and to which concepts that variance would naturally be attributed. Construct elements (ZeroToOne) and collections (ZeroToMany) to help model your pattern and its instancing rules.
+* If a pattern is to be used for multiple use-cases, some variance needs to be captured and configured by the person applying the actual use-case. This is where a hierarchy of elements, attributes, and automation come to play to make a model of the software.
 
-Every pattern already has a single versioned root element, which initially has no attributes defined for it, except a `DisplayName` and an empty `Description`.
+* Try to define the high-level concepts about your coding pattern (in a hierarchy of elements/collections), not necessarily representing detailed coding concepts like functions and variables, but more at the conceptual/component/module level. Then decorate your hierarchical elements/collections with attributes to describe what varies and to which concepts that variance would naturally be attributed. 
+* Construct elements (ZeroToOne) and collections (ZeroToMany) to help model your pattern and its instancing rules.
+
+* Every pattern already has a single versioned root element, which initially has no attributes defined for it, except a `DisplayName` and an empty `Description`.
 
 ### Update pattern
 
@@ -66,7 +69,7 @@ To update the pattern: `automate edit update-pattern`
 
 ### Add attributes
 
-**Concept**: An "Attribute" is a means to represent the variability of a pattern (or the variance within a set of use cases). When applied, they are essentially a name-value pair.
+**Concept**: An "Attribute" is a means to represent the variability of a pattern (or the variance within a set of use-cases). When applied, they are essentially a name-value pair.
 
 To add a new attribute to any element/collection in the pattern: `automate edit add-attribute "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
@@ -107,7 +110,7 @@ To delete an existing attribute: `automate edit delete-attribute "<NAME>" --asch
 
 ### Add elements
 
-**Concept**: An "Element" is a means to represent some relational hierarchy in a use case, a means to relate one concept to another. Elements can be nested. An element can have a cardinality of `ZeroOrOne` or `One`, which determines whether it must exist when the pattern is applied. 
+**Concept**: An "Element" is a means to represent some relational hierarchy in a pattern, a means to relate one concept to another. Elements can be nested. An element can have a cardinality of `ZeroOrOne` or `One`, which determines whether it must exist when the pattern is applied. 
 
 >  Use a collection instead of an element, if you want to represent other kinds of relationships (`ZeroToMany` or `OneOrMany`).
 
@@ -150,7 +153,7 @@ To delete an existing element on any element/collection in the pattern: `automat
 
 ### Add collections
 
-**Concept**: A "Collection" is a special case of an "Element" that allows a use case to represent a collection of concepts. A collection is essentially an element with a choice of cardinality (`ZeroOrMany`, `OneOrMany`). When it is applied in a use case, multiple instances of the element (described by the collection) are instantiated as (required `One`) elements.
+**Concept**: A "Collection" is a special case of an "Element" that represents a collection of concepts. A collection is essentially an element with a choice of cardinality (`ZeroOrMany`, `OneOrMany`). When it is applied to a specific use-case, multiple instances of the element (described by the collection) are instantiated as (required `One`) elements.
 
 To add a new collection to any element/collection in the pattern: `automate edit add-collection "<NAME>" --aschildof "{<ANEXPRESSION>}"`
 
@@ -199,7 +202,7 @@ There are several concepts here. The first is "Commands" which can enact things 
 
 ### Add code templates
 
-**Concept**: A "Code Template" is a way to capture any kind of code (or configuration viz: JSON, XML, etc) of a pattern so that when the use case is realised, code artifacts can be injected/modified/augmented/inserted/generated into codebases in specific locations of the codebase. Once a piece of code has been captured by the pattern, it can be templatized by the author and marked up so that variance in a specific use case can parameterize the actual code injected into a codebase.
+**Concept**: A "Code Template" is a way to capture any kind of code (or configuration viz: JSON, XML, etc) of a pattern so that when a use-case is realised, code artifacts can be injected/modified/augmented/inserted/generated into codebases in specific locations of the codebase. Once a piece of code has been captured by the pattern, it can be templatized by the author and marked up so that variance in a specific use-case can parameterize the actual code injected into a codebase.
 
 To capture a piece of code: `automate edit add-codetemplate "<FILEPATH>" --aschildof {<ANEXPRESSION>}"`
 
@@ -249,7 +252,7 @@ To can test the contents of  an existing code template: `automate test codetempl
 
 ### Add code template commands
 
-**Concept**: A "Code Template Command" is simply a type of automation that executes a "Code Template". This automation must be wired up to a "Code Template", and a "Code Template" must have a "Code Template Command" wired to it, to be applied in any use case. This kind of command is responsible for deciding how to render the "Code Template" into the target codebase (where in the codebase, and how its named).
+**Concept**: A "Code Template Command" is simply a type of automation that executes a "Code Template". This automation must be wired up to a "Code Template", and a "Code Template" must have a "Code Template Command" wired to it, to be applied in any use-case. This kind of command is responsible for deciding how to render the "Code Template" into the target codebase (where in the codebase, and how its named).
 
 **Concept**: After a code template is rendered into a codebase, an "Artifact Link" is defined for the location of the rendered code. This link is then tracked and maintained on subsequent executions of this command. This is useful if rendered files are later renamed, or the `--targetpath` property of this command changes.
 
@@ -265,6 +268,20 @@ To add a new code template command to any element/collection in the pattern: `au
 
 - The `--name` optionally defines a name for the command. If none is given, a default name will be derived for the command.
 
+### Add code template with commands
+
+**Shortcut**: this command makes it possible to add a code template and add a new code template command to render it at the same time. 
+
+To capture a piece of code and wire it up to a code template command: `automate edit add-codetemplate-with-command "<FILEPATH>" --aschildof {<ANEXPRESSION>}" --targetpath "~/apath/afilename.anextension"`
+
+- The `FILEPATH` is a relative path to an existing code file locally.
+
+- The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are adding the code template to the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
+
+- The `--targetpath` value describes the full path (including filename and file extension) of the code file when the command is applied. It can start with a `~` character to indicate that the path will be relative to codebase where the toolkit will be installed. It can also be an absolute file path on the target machine (harder to predict). This expression may also contain [Templating Expressions](#templating-expressions) (relative to the element/collection of the value of `--aschildof`), that will be resolved when the command is applied.
+
+- The `--isoneoff` optionally defines that the rendered code template will only be generated if it does not already exist on the local machine in the specified location with the specified name. Typically, this means that the code template is only rendered the first time the command is executed. The default is `false`.
+- The `--name` is an optional friendly name of the code template, which will be used to reference the code template when it is connected to automation later. If no name is specified, an automatic name is assigned to this code template.
 
 ### Update code template commands
 
