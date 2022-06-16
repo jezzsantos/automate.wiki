@@ -392,6 +392,53 @@ To delete an existing launch point on any element/collection in the pattern: `au
 
 -  The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are deleting the launch point from the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
+# Building and deploying toolkits
+
+**Concept**: A "Toolkit" is a portable package (single-file) that contains within it a versioned Pattern (with all its assets and its automation). A Toolkit is used to install a pattern into another codebase, and used to upgrade that pattern when changed later. 
+
+### Automatic versioning rules for toolkits
+
+**Concept**: Every toolkit is "Versioned" with the same version of the pattern. The Pattern is automatically versioned when changes are made to it when it is built into a toolkit. Any change to a pattern (after it has been built into a toolkit) is captured as either a "Breaking" change or a "Non-Breaking" change. 
+
+Patterns use a (2-dot) [semantic versioning](https://semver.org/) scheme (i.e. `Major.Minor.Patch`).
+
+- A **Breaking** change to a pattern forces the pattern to auto-increment its **major** version number. e.g. deleting an existing attribute, element, or collection. 
+- A **Non-Breaking** change force the pattern to auto-increment its **minor** number. e.g. adding a new attribute, element, or collection, or updating the contents of a code template.
+- The **patch** number is not used in the automatic versioning process.
+
+When a toolkit is built, the next version number can be automatically calculated for you (based on the edits to the pattern), or you can force a specific version number of your own (in cases where you want to have a specific release number). 
+
+You will need to force a version number change if the given version violates the semantic versioning rules, or it is a past version number than the one that is auto-calculated.
+
+> WARNING: Forcing a version number that violates these rules, may result in existing drafts being migrated into an invalid state.
+
+### Installing new versions of toolkits
+
+When a newly versioned toolkit is installed into any codebase (where a previous version of that toolkit already exists), the previous version of the toolkit is automatically replaced/upgraded by the newer version.
+
+Given an upgraded version of the toolkit, it is assumed that there may exist ["Drafts"](https://github.com/jezzsantos/automate/wiki/Running-Toolkits#drafts) that would have been created from the previous versions of the toolkit. ["Drafts"](https://github.com/jezzsantos/automate/wiki/Running-Toolkits#drafts) are bound to the version of the toolkit that created them, and a draft cannot be edited or used by future versions of a toolkit. The "Draft" will be required to be migrated to any future version of a toolkit.
+
+Drafts can be auto-migrated safely in most cases (see: [Upgrading a Draft](https://github.com/jezzsantos/automate/wiki/Running-Toolkits#upgrading-a-draft)), where there are standard Breaking and Non-Breaking changes. 
+
+>  WARNING: Forced versions of toolkits and/or forced migrations of drafts may leave the Draft in an invalid state that may require fixing manua, or recreating. Safety in these cases cannot be guaranteed.
+
+### Building a toolkit
+
+To build an existing pattern into a toolkit: `automate build toolkit`
+
+- The `-asversion`optionally defines a custom 2-dot [semver](https://semver.org/) version number to use for this build of the toolkit. Or you can specify the value `auto` to have it automatically versioned, based on the latest changes made to the pattern.  The default is `auto`.
+- The `--force` optionally bypasses any detected violations when using a custom version number that is suspicious or that would break semantic versioning rules on the existing pattern. The default is `false`
+- The `--install` optionally defines whether to install the toolkit into the current directory after it has been built. This is only useful in cases where the builder wants to install the toolkit locally, to avoid an extra install step.
+
+> This command will build the toolkit file and export it to a file on the current user's desktop, for deployment.
+
+### Deploying a toolkit
+
+When a toolkit is built, it is exported (as a single file) to the user's desktop e.g. `MyPattern1.0.1.0.toolkit`
+
+From there it can be deployed via any file sharing mechanism e.g. in an email, Slack, Dropbox, etc.
+
+To install a toolkit, see [installing toolkits](https://github.com/jezzsantos/automate/wiki/Running-Toolkits#toolkits).
 
 # Pattern Expressions
 
