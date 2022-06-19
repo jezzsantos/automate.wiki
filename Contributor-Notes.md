@@ -18,13 +18,13 @@ To install the tool locally:
 Either:
 
 1. Build the solution in 'Release' build configuration.
-> In this configuration the dot net tool is built and installed.
+> In the 'Release' configuration the dot net tool is built, packed and installed.
 
 OR:
 
 1. Package the nuget: `dotnet pack --configuration Release /p:Version=x.x.x-preview CLI/CLI.csproj`
-1. Uninstall existing tool: `dotnet tool uninstall --global automate`
-1. Install the local tool: `dotnet tool install --global --add-source CLI\nupkg automate --version x.x.x-preview`
+1. Uninstall existing tool: `dotnet tool uninstall automate --global`
+1. Install the local tool: `dotnet tool install automate --global --add-source CLI\nupkg --version x.x.x-preview`
 
 ## Publish to nuget.org:
 
