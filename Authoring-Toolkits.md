@@ -392,7 +392,7 @@ To delete an existing launch point on any element/collection in the pattern: `au
 
 -  The `--aschildof "{<ANEXPRESSION>}"` is only optional if you are deleting the launch point from the root element. `<ANEXPRESSION>` is an [Expression](#Pattern-Expressions) to an existing element/collection in the pattern.
 
-# Building and deploying toolkits
+# Publishing and deploying toolkits
 
 **Concept**: A "Toolkit" is a portable package (single-file) that contains within it a versioned Pattern (with all its assets and its automation). A Toolkit is used to install a pattern into another codebase, and used to upgrade that pattern when changed later. 
 
@@ -422,15 +422,15 @@ Drafts can be auto-migrated safely in most cases (see: [Upgrading a Draft](https
 
 >  WARNING: Forced versions of toolkits and/or forced migrations of drafts may leave the Draft in an invalid state that may require fixing manua, or recreating. Safety in these cases cannot be guaranteed.
 
-### Building a toolkit
+### Publishing a toolkit
 
-To build an existing pattern into a toolkit: `automate build toolkit`
+To build and publish an existing pattern into a toolkit: `automate publish toolkit`
 
-- The `-asversion`optionally defines a custom 2-dot [semver](https://semver.org/) version number to use for this build of the toolkit. Or you can specify the value `auto` to have it automatically versioned, based on the latest changes made to the pattern.  The default is `auto`.
+- The `-asversion` optionally defines a custom 2-dot [semver](https://semver.org/) version number to use for this build of the toolkit. Or you can specify the value `auto` to have it automatically versioned, based on the latest changes made to the pattern.  The default is `auto`.
 - The `--force` optionally bypasses any detected violations when using a custom version number that is suspicious or that would break semantic versioning rules on the existing pattern. The default is `false`
-- The `--install` optionally defines whether to install the toolkit into the current directory after it has been built. This is only useful in cases where the builder wants to install the toolkit locally, to avoid an extra install step.
+- The `--install` optionally defines whether to install the toolkit into the current directory after it has been built. This is only useful in cases where the creator wants to install the toolkit locally, to avoid the extra installation step.
 
-> This command will build the toolkit file and export it to a file on the current user's desktop, for deployment.
+> This command will version and publish the toolkit to a file on the current user's desktop, for distribution.
 
 ### Deploying a toolkit
 
