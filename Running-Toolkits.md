@@ -4,9 +4,9 @@
 
 ## Obtaining a toolkit
 
-Toolkits come in `*.toolkit` files, obtained from their creators who [make and build them](https://github.com/jezzsantos/automate/wiki/Authoring-Toolkits). For example: from a tech lead, or tech consultant.
+Toolkits come in `*.toolkit` files, obtained from their creators who [make and publish them](https://github.com/jezzsantos/automate/wiki/Authoring-Toolkits). For example: from a tech lead, or tech consultant.
 
-Since they are single files they can be: emailed, dropped in Slack, downloaded from Dropbox, or shared in all the common way files can be transferred to you.
+Since they are single files they can be: emailed, dropped in Slack, downloaded from Dropbox, or shared in all the common ways that files can be transferred to you.
 
 ## Installing a toolkit
 
