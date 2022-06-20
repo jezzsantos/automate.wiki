@@ -11,6 +11,8 @@
 1. Tag the commit `vx.x.x-preview`
 1. Push commit and tags
 
+Wait until the latest build goes green, at which point a new [Github Release](https://github.com/jezzsantos/automate/releases) has been created, and a new [NuGet release](https://www.nuget.org/packages/automate) has also been published to 
+
 ## Install and test locally
 
 To install the tool locally:
