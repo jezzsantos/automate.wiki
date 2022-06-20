@@ -19,4 +19,4 @@ They will then deploy that toolkit to their team to use.
 
 Contributors on a codebase will use `automate` to install a toolkit locally, and then run the toolkit on an existing codebase to create and configure drafts that apply the templates and automation to the codebase.
 
-![CLI](https://github.com/jezzsantos/automate/blob/main/docs/CLI.jpg?raw=true)
+![CLI](https://github.com/jezzsantos/automate/blob/main/docs/Images/CLI.jpg?raw=true)
