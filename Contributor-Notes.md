@@ -6,7 +6,7 @@
 
 # Create a new Release
 
-1. Update the `<VersionPrefix>x.x.x</VersionPrefix>` and `<VersionSuffix>-preview</VersionSuffix>` property in `CLI.csproj`.
+1. Update the `<VersionPrefix>x.x.x</VersionPrefix>` and `<VersionSuffix>-preview</VersionSuffix>` property in `src/Directory.Build.props`.
 1. Commit message `#vx.x.x-preview`
 1. Tag the commit `vx.x.x-preview`
 1. Push commit and tags
