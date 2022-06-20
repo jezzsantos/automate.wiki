@@ -3,7 +3,7 @@ Want to learn more, take a look at our [Documentation](Documentation)
       ┌─┐┬ ┬┌┬┐┌─┐┌┬┐┌─┐┌┬┐┌─┐
       ├─┤│ │ │ │ ││││├─┤ │ ├┤ 
       ┴ ┴└─┘ ┴ └─┘┴ ┴┴ ┴ ┴ └─┘
-![Concept](https://github.com/jezzsantos/automate/raw/main/docs/Concept.png)
+![Concept](https://github.com/jezzsantos/automate/raw/main/docs/Images/Concept.png)
 
 # What problem does it solve?
 
@@ -19,7 +19,7 @@ One of the main challenges in codebases (for a whole team) is that others in the
 
 Another more common challenge here is not knowing how to solve certain problems in the codebase nor where to put that stuff in the codebase. This results in solutions being peppered around the codebase as workarounds are introduced, and pilled on top of each other. 
 
-All these issues contribute to creating a the big-ball-of-mud over time, which becomes un-navigable for a team as time moves forward.
+All these issues contribute to creating a big-ball-of-mud over time, which becomes un-navigable for a team as time moves forward.
 
 ### The call to action
 
@@ -27,6 +27,6 @@ A Tech Lead/Lead Dev/Tech Consultant needs to remain vigilant to ensure that est
 
 Today's, languages and development tools (IDEs) are so *general purpose* that they cannot be used to help define or enforce constraints on the programmer (in different ways in different codebases) and thus they cannot prevent the programmer (or warn them) when they are working around specific constraints to that codebase. 
 
-Codebase specific tools, fit for purpose, must be used to define and enforce these constraints. But more importantly, those tools must adapt to the changing and evolving codebase as it changes over time.
+Codebase-specific tools, fit for purpose, must be used to define and enforce these constraints. But more importantly, those tools must adapt to the changing and evolving codebase as it changes over time.
 
-Tech Lead/Lead Dev/Tech Consultant could use a little help with defining their own codebase specific constraints and have adaptable tools that communicate and enforce those constraints.
+Tech Lead/Lead Dev/Tech Consultant could use a little help with defining their own codebase-specific constraints and have adaptable tools that communicate and enforce those constraints.
