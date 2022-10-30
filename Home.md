@@ -1,4 +1,4 @@
-Want to learn more, take a look at our [Documentation](https://jezzsantos.github.io/automate/)
+[All docs are here](https://jezzsantos.github.io/automate/)
 
       ┌─┐┬ ┬┌┬┐┌─┐┌┬┐┌─┐┌┬┐┌─┐
       ├─┤│ │ │ │ ││││├─┤ │ ├┤ 
